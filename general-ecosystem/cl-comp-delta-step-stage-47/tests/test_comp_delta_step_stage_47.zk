@@ -1,0 +1,11 @@
+// cl-comp-delta-step-stage-47: Test Suite
+import "../dlt_st_47.zk"
+
+fn test_run():
+    res := delta_step_47(147, 100)
+    if res != 47: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-delta-step-stage-47!")

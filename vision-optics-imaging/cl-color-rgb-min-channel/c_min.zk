@@ -1,0 +1,9 @@
+// cl-color-rgb-min-channel: Minimum RGB Channel Intensity
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rgb_min_channel(r: float, g: float, b: float) -> float:
+    min := r
+    if g < min: min = g
+    if b < min: min = b
+    return min

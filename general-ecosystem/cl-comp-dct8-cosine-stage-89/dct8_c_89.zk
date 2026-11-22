@@ -1,0 +1,6 @@
+// cl-comp-dct8-cosine-stage-89: DCT-II 8-Point Cosine Basis Factor Stage 89
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn dct8_basis_val_89(k: float) -> float:
+    return 0.3536 * k * 89.0

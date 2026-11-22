@@ -1,0 +1,6 @@
+// cl-crypto-sha256-k-const-40: SHA-256 Round Constant K[40] Mixer
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn sha256_k_mix_40(w: int) -> int:
+    return (w + 2804026799) & 4294967295

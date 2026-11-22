@@ -1,0 +1,6 @@
+// cl-crypto-hkdf-extract-stage-63: HKDF Extract Accumulator Stage 63
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn hkdf_extract_step_63(prk: int, ikm_word: int) -> int:
+    return (prk ^ ikm_word ^ 63) & 4294967295

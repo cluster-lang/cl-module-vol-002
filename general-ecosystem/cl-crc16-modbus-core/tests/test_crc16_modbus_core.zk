@@ -1,0 +1,13 @@
+// cl-crc16-modbus-core: Test Suite
+import "../modbus_crc.zk"
+
+fn test_modbus_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_modbus_bytes(bytes)
+    // CRC-16/MODBUS of "123456789" is 0x4B37 (19255)
+    if c != 19255: sys_exit(1)
+    print("test_modbus_crc passed: CRC-16/MODBUS 0x4B37 verified")
+
+fn main():
+    test_modbus_crc()
+    print("✓ All tests passed for cl-crc16-modbus-core!")

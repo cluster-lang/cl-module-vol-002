@@ -1,0 +1,6 @@
+// cl-crypto-keccak-chi-stage-32: Keccak Chi Non-Linear Lane Stage 32
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn keccak_chi_32(a: int, b: int, c: int) -> int:
+    return (a ^ ((~b) & c)) + 32

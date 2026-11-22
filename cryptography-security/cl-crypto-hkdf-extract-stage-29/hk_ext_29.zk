@@ -1,0 +1,6 @@
+// cl-crypto-hkdf-extract-stage-29: HKDF Extract Accumulator Stage 29
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn hkdf_extract_step_29(prk: int, ikm_word: int) -> int:
+    return (prk ^ ikm_word ^ 29) & 4294967295

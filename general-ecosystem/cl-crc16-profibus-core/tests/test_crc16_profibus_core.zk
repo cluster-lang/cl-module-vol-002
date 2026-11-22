@@ -1,0 +1,13 @@
+// cl-crc16-profibus-core: Test Suite
+import "../profibus_crc.zk"
+
+fn test_profibus_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_profibus_bytes(bytes)
+    // CRC-16/PROFIBUS of "123456789" is 0xA819 (43033)
+    if c != 43033: sys_exit(1)
+    print("test_profibus_crc passed: CRC-16/PROFIBUS 43033 verified")
+
+fn main():
+    test_profibus_crc()
+    print("✓ All tests passed for cl-crc16-profibus-core!")

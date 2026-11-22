@@ -1,0 +1,24 @@
+// cl-crc64: Pure Cluster CRC-64-ECMA Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc64_iso_byte(crc: int, b: int) -> int:
+    poly := 4823603603198064275 // 0x42F0E1EBA9EA3693
+    c := crc ^ (b << 56)
+    i := 0
+    while i < 8:
+        if c < 0:
+            c = (c << 1) ^ poly
+        else:
+            c = c << 1
+        i = i + 1
+    return c
+
+fn crc64_simple(data: vector[int]) -> int:
+    crc := 0
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        crc = crc64_iso_byte(crc, data[i] & 255)
+        i = i + 1
+    return crc

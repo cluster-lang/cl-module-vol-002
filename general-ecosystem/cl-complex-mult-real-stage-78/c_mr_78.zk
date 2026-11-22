@@ -1,0 +1,6 @@
+// cl-complex-mult-real-stage-78: Complex Multiplication Real Component Stage 78
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn complex_mult_real_78(a: float, b: float, c: float, d: float) -> float:
+    return (a * c - b * d) * 78.0

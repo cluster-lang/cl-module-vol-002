@@ -1,0 +1,11 @@
+// cl-crypto-crc24-step-stage-2: Test Suite
+import "../crc24_2.zk"
+
+fn test_run():
+    res := crc24_step_2(12345, 67)
+    if res != 11957690: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-crc24-step-stage-2!")

@@ -1,0 +1,22 @@
+// cl-crc8-rohc: CRC-8/ROHC Protocol Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc8_rohc_bytes(data: vector[int]) -> int:
+    poly := 224 // 0xE0 (0x07 reflected)
+    crc := 255  // 0xFF
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = ((crc >> 1) ^ poly) & 255
+            else:
+                crc = (crc >> 1) & 255
+            bit = bit + 1
+        i = i + 1
+    return crc & 255

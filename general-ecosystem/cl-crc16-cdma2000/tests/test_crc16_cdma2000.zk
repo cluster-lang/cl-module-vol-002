@@ -1,0 +1,13 @@
+// cl-crc16-cdma2000: Test Suite
+import "../cdma2000.zk"
+
+fn test_cdma2000():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_cdma2000_bytes(bytes)
+    // CRC-16/CDMA2000 of "123456789" is 0x4C06 (19462)
+    if c != 19462: sys_exit(1)
+    print("test_cdma2000 passed: CRC-16/CDMA2000 0x4C06 verified")
+
+fn main():
+    test_cdma2000()
+    print("✓ All tests passed for cl-crc16-cdma2000!")

@@ -1,0 +1,17 @@
+// cl-crc32-xfer-stream: Test Suite
+import "../xfer_crc.zk"
+
+fn test_xfer_crc():
+    chunk1: vector[int] := [49, 50, 51, 52]
+    chunk2: vector[int] := [53, 54, 55, 56, 57]
+    c := crc32_xfer_init()
+    c = crc32_xfer_update(c, chunk1)
+    c = crc32_xfer_update(c, chunk2)
+    res := crc32_xfer_finalize(c)
+    // CRC-32/XFER of "123456789" is 0xBD0BE338 (3171672888)
+    if res != 3171672888: sys_exit(1)
+    print("test_xfer_crc passed: CRC-32/XFER 3171672888 verified")
+
+fn main():
+    test_xfer_crc()
+    print("✓ All tests passed for cl-crc32-xfer-stream!")

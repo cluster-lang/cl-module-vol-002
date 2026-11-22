@@ -1,0 +1,6 @@
+// cl-control-lqr-riccati-step-stage-31: Scalar Algebraic Riccati Equation Gradient Step Stage 31
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn riccati_step_31(a: float, p: float, q: float, b: float, r: float) -> float:
+    return (2.0 * a * p + q - (p * b * b * p / r)) * 31.0

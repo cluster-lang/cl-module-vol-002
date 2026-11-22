@@ -1,0 +1,41 @@
+// cl-crc32: Test Suite
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+import "../crc32.zk"
+
+fn test_crc32_empty():
+    res := crc32("")
+    assert res == 0, "CRC32('') must be 0"
+    print("test_crc32_empty passed")
+
+fn test_crc32_standard_vector():
+    input := "123456789"
+    // Standard test vector: 0xCBF43926 = 3421780262
+    expected_dec := 3421780262
+    expected_hex := "cbf43926"
+
+    val := crc32(input)
+    assert val == expected_dec, "CRC32('123456789') decimal mismatch"
+
+    hex_str := crc32_hex(input)
+    assert hex_str == expected_hex, "CRC32('123456789') hex mismatch"
+
+    print("test_crc32_standard_vector passed: standard IEEE 802.3 vector verified")
+
+fn test_crc32_quick_brown_fox():
+    input := "The quick brown fox jumps over the lazy dog"
+    // 0x414FA339 = 1095738169
+    expected_hex := "414fa339"
+
+    hex_str := crc32_hex(input)
+    assert hex_str == expected_hex, "Fox sentence hex mismatch"
+
+    print("test_crc32_quick_brown_fox passed")
+
+fn main():
+    print("Testing cl-crc32 (Pure Cluster IEEE 802.3 CRC-32 Checksum Engine)...")
+    test_crc32_empty()
+    test_crc32_standard_vector()
+    test_crc32_quick_brown_fox()
+    print("✓ All tests passed for cl-crc32!")

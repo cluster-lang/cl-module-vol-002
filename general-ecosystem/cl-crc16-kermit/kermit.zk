@@ -1,0 +1,25 @@
+// cl-crc16-kermit: Kermit CCITT CRC-16 Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_kermit_bytes(data: vector[int]) -> int:
+    poly := 33800 // 0x8408 (0x1021 reflected)
+    crc := 0
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = ((crc >> 1) ^ poly) & 65535
+            else:
+                crc = (crc >> 1) & 65535
+            bit = bit + 1
+        i = i + 1
+    // Swap bytes for Kermit
+    lo := (crc >> 8) & 255
+    hi := crc & 255
+    return (hi << 8) | lo

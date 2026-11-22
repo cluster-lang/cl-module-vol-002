@@ -1,0 +1,11 @@
+// cl-crypto-keccak-chi-stage-11: Test Suite
+import "../kc_ch_11.zk"
+
+fn test_run():
+    res := keccak_chi_11(15, 23, 47)
+    if res != 50: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-keccak-chi-stage-11!")

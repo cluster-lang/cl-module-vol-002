@@ -1,0 +1,13 @@
+// cl-convex-partition: Test Suite
+import "../convex_partition.zk"
+
+fn test_convex_part():
+    // Square (0,0) -> (10,0) -> (10,10) is convex
+    if is_convex_vertex(0, 0, 10, 0, 10, 10) != 1: sys_exit(1)
+    // Inward reflex vertex
+    if is_convex_vertex(0, 0, 5, 5, 10, 0) != 0: sys_exit(1)
+    print("test_convex_part passed: convexity criteria verified")
+
+fn main():
+    test_convex_part()
+    print("✓ All tests passed for cl-convex-partition!")

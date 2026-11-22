@@ -1,0 +1,16 @@
+// cl-color-rgb-saturation-hsl: HSL Saturation Component from RGB
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rgb_to_hsl_s(r: float, g: float, b: float) -> float:
+    max := r
+    if g > max: max = g
+    if b > max: max = b
+    min := r
+    if g < min: min = g
+    if b < min: min = b
+    l := 0.5 * (max + min)
+    if l <= 0.000001 or l >= 0.999999: return 0.0
+    chroma := max - min
+    if l <= 0.5: return chroma / (2.0 * l)
+    return chroma / (2.0 - 2.0 * l)

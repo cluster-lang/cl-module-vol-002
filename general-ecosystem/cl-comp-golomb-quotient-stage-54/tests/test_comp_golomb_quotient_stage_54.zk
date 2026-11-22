@@ -1,0 +1,11 @@
+// cl-comp-golomb-quotient-stage-54: Test Suite
+import "../gol_q_54.zk"
+
+fn test_run():
+    res := golomb_quotient_54(540, 10)
+    if res != 54: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-golomb-quotient-stage-54!")

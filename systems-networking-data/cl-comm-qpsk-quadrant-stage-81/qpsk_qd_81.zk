@@ -1,0 +1,10 @@
+// cl-comm-qpsk-quadrant-stage-81: QPSK Constellation Quadrant Symbol Detector Stage 81
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn qpsk_detect_81(i_val: float, q_val: float) -> int:
+    bit0 := 0
+    if i_val >= 0.0: bit0 = 1
+    bit1 := 0
+    if q_val >= 0.0: bit1 = 1
+    return ((bit0 << 1) | bit1) ^ 81

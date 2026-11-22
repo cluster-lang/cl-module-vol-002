@@ -1,0 +1,24 @@
+// cl-crc32-sata-core: CRC-32 SATA Protocol Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32_sata_bytes(data: vector[int]) -> int:
+    poly := 79764919 // 0x04C11DB7
+    crc := 1379029042 // 0x52325032
+    mask32 := 4294967295
+    msb := 2147483648 // 0x80000000
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ (b << 24)
+        bit = 0
+        while bit < 8:
+            if (crc & msb) != 0:
+                crc = ((crc << 1) ^ poly) & mask32
+            else:
+                crc = (crc << 1) & mask32
+            bit = bit + 1
+        i = i + 1
+    return crc & mask32

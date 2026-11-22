@@ -1,0 +1,10 @@
+// cl-crc16-t10-dif-step Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-crc16-t10-dif-step"
+version := "0.1.0"
+description := "CRC-16 T10-DIF Single Byte Update Step"
+main := "crc16_t10_dif.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

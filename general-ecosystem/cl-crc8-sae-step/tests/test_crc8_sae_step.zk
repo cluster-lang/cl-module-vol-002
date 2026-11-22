@@ -1,0 +1,11 @@
+// cl-crc8-sae-step: Test Suite
+import "../crc8_sae.zk"
+
+fn test_run():
+    res := crc8_sae_step(0, 1)
+    if res != 29: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc8-sae-step!")

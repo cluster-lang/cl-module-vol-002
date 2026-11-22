@@ -1,0 +1,13 @@
+// cl-crc16-ibm-core: Test Suite
+import "../ibm_crc.zk"
+
+fn test_ibm_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_ibm_bytes(bytes)
+    // CRC-16/IBM of "123456789" is 0xBB3D (47933)
+    if c != 47933: sys_exit(1)
+    print("test_ibm_crc passed: CRC-16/IBM 0xBB3D verified")
+
+fn main():
+    test_ibm_crc()
+    print("✓ All tests passed for cl-crc16-ibm-core!")

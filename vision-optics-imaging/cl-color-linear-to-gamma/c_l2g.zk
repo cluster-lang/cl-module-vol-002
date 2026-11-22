@@ -1,0 +1,13 @@
+// cl-color-linear-to-gamma: Linear to Gamma Color Space Conversion (gamma=2.2 approx)
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_linear_to_gamma(c: float) -> float:
+    if c <= 0.0: return 0.0
+    if c >= 1.0: return 1.0
+    guess := c * 0.5
+    iter := 0
+    while iter < 6:
+        guess = (guess + c / guess) * 0.5
+        iter = iter + 1
+    return guess

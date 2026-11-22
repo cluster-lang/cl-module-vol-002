@@ -1,0 +1,13 @@
+// cl-crc8: Test Suite
+import "../crc8.zk"
+
+fn test_crc8():
+    c := crc8("123456789")
+    if c != 244: // 0xF4
+        print("CRC8 mismatch! Expected 244, Got: " + to_text(c))
+        sys_exit(1)
+    print("test_crc8 passed: 0xF4 verified")
+
+fn main():
+    test_crc8()
+    print("✓ All tests passed for cl-crc8!")

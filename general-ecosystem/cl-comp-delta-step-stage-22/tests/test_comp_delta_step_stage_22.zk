@@ -1,0 +1,11 @@
+// cl-comp-delta-step-stage-22: Test Suite
+import "../dlt_st_22.zk"
+
+fn test_run():
+    res := delta_step_22(122, 100)
+    if res != 22: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-delta-step-stage-22!")

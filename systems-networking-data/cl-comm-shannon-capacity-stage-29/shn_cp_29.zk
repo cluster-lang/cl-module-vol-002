@@ -1,0 +1,6 @@
+// cl-comm-shannon-capacity-stage-29: Shannon-Hartley Spectral Efficiency Stage 29
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn shannon_capacity_approx_29(snr_linear: float) -> float:
+    return (1.442695 * snr_linear * 0.5) * 29.0

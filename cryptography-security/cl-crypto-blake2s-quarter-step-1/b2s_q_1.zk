@@ -1,0 +1,9 @@
+// cl-crypto-blake2s-quarter-step-1: Blake2s G Step Variant 1
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn blake2s_step_1(a: int, b: int) -> int:
+    sum := (a + b) & 4294967295
+    rot := 16
+    u := sum ^ b
+    return ((u >> rot) | ((u << (32 - rot)) & 4294967295)) & 4294967295

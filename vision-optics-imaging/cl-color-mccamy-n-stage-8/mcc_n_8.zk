@@ -1,0 +1,8 @@
+// cl-color-mccamy-n-stage-8: McCamy CCT Metric Factor n = (x - xe)/(ye - y) Stage 8
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn mccamy_n_factor_8(x: float, y: float) -> float:
+    den := 0.1858 - y
+    if den <= 0.0001: return 0.0
+    return ((x - 0.3320) / den) * 8.0

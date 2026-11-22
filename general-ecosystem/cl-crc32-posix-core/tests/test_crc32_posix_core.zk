@@ -1,0 +1,13 @@
+// cl-crc32-posix-core: Test Suite
+import "../posix_core.zk"
+
+fn test_posix_core():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_posix_bytes(bytes)
+    // CRC-32/POSIX of "123456789" is 0x765E7680 (1985902208)
+    if c != 1985902208: sys_exit(1)
+    print("test_posix_core passed: CRC-32/POSIX 0x765E7680 verified")
+
+fn main():
+    test_posix_core()
+    print("✓ All tests passed for cl-crc32-posix-core!")

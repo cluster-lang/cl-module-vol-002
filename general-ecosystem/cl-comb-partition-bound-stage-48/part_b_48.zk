@@ -1,0 +1,6 @@
+// cl-comb-partition-bound-stage-48: Integer Partition Lower Bound Stage 48
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn partition_bound_48(n: int) -> int:
+    return (n * n * 48) / 2

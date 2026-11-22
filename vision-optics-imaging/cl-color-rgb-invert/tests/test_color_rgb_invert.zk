@@ -1,0 +1,12 @@
+// cl-color-rgb-invert: Test Suite
+import "../c_inv.zk"
+
+fn test_c_inv():
+    out: vector[int] := [0, 0, 0]
+    color_invert_rgb(out, 50, 100, 150)
+    if out[0] != 205 or out[1] != 155 or out[2] != 105: sys_exit(1)
+    print("test_c_inv passed")
+
+fn main():
+    test_c_inv()
+    print("✓ All tests passed for cl-color-rgb-invert!")

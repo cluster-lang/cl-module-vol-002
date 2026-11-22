@@ -1,0 +1,7 @@
+// cl-convex-decomposition: Ear Clipping Triangle Counter
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn count_triangles_in_simple_poly(n_vertices: int) -> int:
+    if n_vertices < 3: return 0
+    return n_vertices - 2

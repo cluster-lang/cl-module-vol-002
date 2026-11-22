@@ -1,0 +1,6 @@
+// cl-color-rgb-multiply: RGB Multiplicative Blend Mode
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_blend_multiply(c1: int, c2: int) -> int:
+    return ((c1 & 255) * (c2 & 255)) / 255

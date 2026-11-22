@@ -1,0 +1,28 @@
+// cl-crc16: Pure Cluster CRC-16 (IBM / Modbus) Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_bytes(data: vector[int]) -> int:
+    crc := 0
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        crc = crc ^ (data[i] & 255)
+        b := 0
+        while b < 8:
+            if (crc & 1) == 1:
+                crc = ((crc >> 1) ^ 40961) & 65535 // 0xA001
+            else:
+                crc = (crc >> 1) & 65535
+            b = b + 1
+        i = i + 1
+    return crc & 65535
+
+fn crc16(s: string) -> int:
+    bytes: vector[int] := []
+    i := 0
+    slen := len(s)
+    while i < slen:
+        bytes.push(byte_at(s, i))
+        i = i + 1
+    return crc16_bytes(bytes)

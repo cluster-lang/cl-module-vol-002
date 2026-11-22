@@ -1,0 +1,11 @@
+// cl-comm-qpsk-quadrant-stage-59: Test Suite
+import "../qpsk_qd_59.zk"
+
+fn test_run():
+    res := qpsk_detect_59(1.0, 1.0)
+    if res != 56: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-qpsk-quadrant-stage-59!")

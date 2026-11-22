@@ -1,0 +1,18 @@
+// cl-cron: Pure Cluster 5-Field Cron Matcher
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+model CronPattern:
+    minute: int // -1 for *
+    hour: int   // -1 for *
+    day: int    // -1 for *
+    month: int  // -1 for *
+    dow: int    // -1 for *
+
+fn cron_matches(pat: CronPattern, m: int, h: int, d: int, mon: int, dow: int) -> bool:
+    if pat.minute != -1 and pat.minute != m: return false
+    if pat.hour != -1 and pat.hour != h: return false
+    if pat.day != -1 and pat.day != d: return false
+    if pat.month != -1 and pat.month != mon: return false
+    if pat.dow != -1 and pat.dow != dow: return false
+    return true

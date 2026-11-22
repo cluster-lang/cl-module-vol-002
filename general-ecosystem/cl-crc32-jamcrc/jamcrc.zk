@@ -1,0 +1,27 @@
+// cl-crc32-jamcrc: JAMCRC Checksum Engine (CRC-32 with no final XOR)
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn lshr32(x: int, n: int) -> int:
+    mask := (1 << (32 - n)) - 1
+    return (x >> n) & mask
+
+fn crc32_jamcrc_bytes(data: vector[int]) -> int:
+    poly := 3988292384 // 0xEDB88320
+    crc := 4294967295  // 0xFFFFFFFF
+    mask32 := 4294967295
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = (lshr32(crc, 1) ^ poly) & mask32
+            else:
+                crc = lshr32(crc, 1) & mask32
+            bit = bit + 1
+        i = i + 1
+    return crc & mask32

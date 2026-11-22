@@ -1,0 +1,11 @@
+// cl-comp-delta-step-stage-46: Test Suite
+import "../dlt_st_46.zk"
+
+fn test_run():
+    res := delta_step_46(146, 100)
+    if res != 46: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-delta-step-stage-46!")

@@ -1,0 +1,23 @@
+// cl-crc16-usb-core: CRC-16 USB Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_usb_bytes(data: vector[int]) -> int:
+    poly := 40961 // 0xA001 (0x8005 reflected)
+    crc := 65535 // 0xFFFF
+    mask16 := 65535
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = ((crc >> 1) ^ poly) & mask16
+            else:
+                crc = (crc >> 1) & mask16
+            bit = bit + 1
+        i = i + 1
+    return (crc ^ mask16) & mask16

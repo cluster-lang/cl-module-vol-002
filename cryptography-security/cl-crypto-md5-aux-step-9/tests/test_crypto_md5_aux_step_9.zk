@@ -1,0 +1,11 @@
+// cl-crypto-md5-aux-step-9: Test Suite
+import "../md5_st_9.zk"
+
+fn test_run():
+    res := md5_step_9(15, 240, 85)
+    if res != 80: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-md5-aux-step-9!")

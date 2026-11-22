@@ -1,0 +1,13 @@
+// cl-crc32-q: Test Suite
+import "../crc32_q.zk"
+
+fn test_crc32_q():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_q_bytes(bytes)
+    // CRC-32/Q of "123456789" is 0x3010BF7F (806403967)
+    if c != 806403967: sys_exit(1)
+    print("test_crc32_q passed: CRC-32/Q 0x3010BF7F verified")
+
+fn main():
+    test_crc32_q()
+    print("✓ All tests passed for cl-crc32-q!")

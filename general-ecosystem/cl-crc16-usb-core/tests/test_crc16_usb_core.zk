@@ -1,0 +1,13 @@
+// cl-crc16-usb-core: Test Suite
+import "../usb_crc.zk"
+
+fn test_usb_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_usb_bytes(bytes)
+    // CRC-16/USB of "123456789" is 0xB4C8 (46280)
+    if c != 46280: sys_exit(1)
+    print("test_usb_crc passed: CRC-16/USB 46280 verified")
+
+fn main():
+    test_usb_crc()
+    print("✓ All tests passed for cl-crc16-usb-core!")

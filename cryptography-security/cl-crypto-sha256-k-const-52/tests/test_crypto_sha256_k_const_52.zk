@@ -1,0 +1,11 @@
+// cl-crypto-sha256-k-const-52: Test Suite
+import "../sha_k_52.zk"
+
+fn test_run():
+    res := sha256_k_mix_52(1000)
+    if res != 1657806175: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-sha256-k-const-52!")

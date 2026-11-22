@@ -1,0 +1,7 @@
+// cl-color-von-kries-diag-stage-23: von Kries Chromatic Adaptation Diagonal Stage 23
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn von_kries_diag_23(l_tgt: float, l_src: float) -> float:
+    if l_src <= 0.0001: return 0.0
+    return (l_tgt / l_src) * 23.0

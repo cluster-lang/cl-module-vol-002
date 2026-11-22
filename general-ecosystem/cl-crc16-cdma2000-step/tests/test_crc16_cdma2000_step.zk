@@ -1,0 +1,11 @@
+// cl-crc16-cdma2000-step: Test Suite
+import "../crc16_cdma2000.zk"
+
+fn test_run():
+    res := crc16_cdma2000_step(0, 1)
+    if res != 27209: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-cdma2000-step!")

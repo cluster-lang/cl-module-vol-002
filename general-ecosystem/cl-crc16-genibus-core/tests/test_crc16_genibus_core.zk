@@ -1,0 +1,13 @@
+// cl-crc16-genibus-core: Test Suite
+import "../genibus.zk"
+
+fn test_genibus():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_genibus_bytes(bytes)
+    // CRC-16/GENIBUS of "123456789" is 0xD64E (54862)
+    if c != 54862: sys_exit(1)
+    print("test_genibus passed: CRC-16/GENIBUS 0xD64E verified")
+
+fn main():
+    test_genibus()
+    print("✓ All tests passed for cl-crc16-genibus-core!")

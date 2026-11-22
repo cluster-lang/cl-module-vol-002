@@ -1,0 +1,22 @@
+// cl-complex: Pure Cluster Complex Number Mathematics
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+model Complex:
+    re: int
+    im: int
+
+fn complex_add(a: Complex, b: Complex) -> Complex:
+    return Complex(a.re + b.re, a.im + b.im)
+
+fn complex_sub(a: Complex, b: Complex) -> Complex:
+    return Complex(a.re - b.re, a.im - b.im)
+
+fn complex_mul(a: Complex, b: Complex) -> Complex:
+    return Complex((a.re * b.re) - (a.im * b.im), (a.re * b.im) + (a.im * b.re))
+
+fn complex_conjugate(a: Complex) -> Complex:
+    return Complex(a.re, 0 - a.im)
+
+fn complex_norm_sq(a: Complex) -> int:
+    return (a.re * a.re) + (a.im * a.im)

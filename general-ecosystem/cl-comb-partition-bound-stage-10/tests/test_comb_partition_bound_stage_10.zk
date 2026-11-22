@@ -1,0 +1,11 @@
+// cl-comb-partition-bound-stage-10: Test Suite
+import "../part_b_10.zk"
+
+fn test_run():
+    res := partition_bound_10(10)
+    if res != 500: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comb-partition-bound-stage-10!")

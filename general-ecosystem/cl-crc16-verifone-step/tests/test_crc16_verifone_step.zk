@@ -1,0 +1,11 @@
+// cl-crc16-verifone-step: Test Suite
+import "../crc16_verifone.zk"
+
+fn test_run():
+    res := crc16_verifone_step(0, 1)
+    if res != 15584: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-verifone-step!")

@@ -1,0 +1,11 @@
+// cl-comp-delta-step-stage-84: Test Suite
+import "../dlt_st_84.zk"
+
+fn test_run():
+    res := delta_step_84(184, 100)
+    if res != 84: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-delta-step-stage-84!")

@@ -1,0 +1,9 @@
+// cl-color-rgb-max-channel: Maximum RGB Channel Intensity
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rgb_max_channel(r: float, g: float, b: float) -> float:
+    max := r
+    if g > max: max = g
+    if b > max: max = b
+    return max

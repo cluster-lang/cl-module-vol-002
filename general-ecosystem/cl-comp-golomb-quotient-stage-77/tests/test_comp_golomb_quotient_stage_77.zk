@@ -1,0 +1,11 @@
+// cl-comp-golomb-quotient-stage-77: Test Suite
+import "../gol_q_77.zk"
+
+fn test_run():
+    res := golomb_quotient_77(770, 10)
+    if res != 77: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-golomb-quotient-stage-77!")

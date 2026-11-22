@@ -1,0 +1,11 @@
+// cl-crypto-poly1305-clamp-stage-42: Test Suite
+import "../poly_cl_42.zk"
+
+fn test_run():
+    res := poly1305_clamp_42(1000000000)
+    if res != 194693674: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-poly1305-clamp-stage-42!")

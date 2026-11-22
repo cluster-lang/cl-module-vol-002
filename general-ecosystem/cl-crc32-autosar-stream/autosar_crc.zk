@@ -1,0 +1,30 @@
+// cl-crc32-autosar-stream: CRC-32 AUTOSAR Chunked Streaming Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32_autosar_init() -> int:
+    return 4294967295
+
+fn crc32_autosar_update(crc_in: int, chunk: vector[int]) -> int:
+    ref_poly := 3370071343 // Reflected 0xF4ACFB13 (0xC8DF352F)
+    mask32 := 4294967295
+    crc := crc_in & mask32
+    i := 0
+    clen := chunk.len()
+    bit := 0
+    while i < clen:
+        b := chunk[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = ((crc >> 1) ^ ref_poly) & mask32
+            else:
+                crc = (crc >> 1) & mask32
+            bit = bit + 1
+        i = i + 1
+    return crc & mask32
+
+fn crc32_autosar_finalize(crc_in: int) -> int:
+    mask32 := 4294967295
+    return (crc_in ^ mask32) & mask32

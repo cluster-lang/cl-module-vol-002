@@ -1,0 +1,11 @@
+// cl-crypto-feistel-round-stage-24: Test Suite
+import "../fst_rd_24.zk"
+
+fn test_run():
+    res := feistel_step_24(1000, 2000, 500)
+    if res != 1492: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-feistel-round-stage-24!")

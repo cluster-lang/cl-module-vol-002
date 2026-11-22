@@ -1,0 +1,8 @@
+// cl-crypto-salsa20-step-stage-79: Salsa20 Quarter Round Step Stage 79
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn salsa20_step_79(b: int, c: int, a: int) -> int:
+    sum := (b + c) & 4294967295
+    rot := ((sum << 13) | ((sum >> 19) & 4294967295)) & 4294967295
+    return a ^ rot

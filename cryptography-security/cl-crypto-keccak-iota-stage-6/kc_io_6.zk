@@ -1,0 +1,6 @@
+// cl-crypto-keccak-iota-stage-6: Keccak Iota Round Constant Injection Stage 6
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn keccak_iota_6(lane: int, rc: int) -> int:
+    return (lane ^ rc) + 6

@@ -1,0 +1,11 @@
+// cl-crc32-cksum-table: Test Suite
+import "../cksum_step.zk"
+
+fn test_cksum_step():
+    c := cksum_byte_step(0, 49) // '1'
+    if c == 0: sys_exit(1)
+    print("test_cksum_step passed: byte step verified")
+
+fn main():
+    test_cksum_step()
+    print("✓ All tests passed for cl-crc32-cksum-table!")

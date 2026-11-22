@@ -1,0 +1,11 @@
+// cl-crc16-xmodem: Test Suite
+import "../crc16_xmodem.zk"
+
+fn test_crc16_xmodem():
+    c := crc16_xmodem_str("123456789")
+    if c != 12739: sys_exit(1) // 0x31C3
+    print("test_crc16_xmodem passed: official XMODEM 0x31C3 verified")
+
+fn main():
+    test_crc16_xmodem()
+    print("✓ All tests passed for cl-crc16-xmodem!")

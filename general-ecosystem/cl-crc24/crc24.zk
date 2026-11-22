@@ -1,0 +1,32 @@
+// cl-crc24: RFC 4880 OpenPGP 24-bit Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc24_openpgp_bytes(data: vector[int]) -> int:
+    mask24 := 16777215 // 0xFFFFFF
+    poly := 8801531    // 0x864CFB
+    crc := 11994318    // 0xB704CE init
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        b := data[i] & 255
+        crc = (crc ^ (b << 16)) & mask24
+        bit := 0
+        while bit < 8:
+            crc = crc << 1
+            if (crc & 16777216) != 0: // 0x1000000
+                crc = (crc ^ poly) & mask24
+            else:
+                crc = crc & mask24
+            bit = bit + 1
+        i = i + 1
+    return crc & mask24
+
+fn crc24_str(s: string) -> int:
+    bytes: vector[int] := []
+    i := 0
+    slen := len(s)
+    while i < slen:
+        bytes.push(byte_at(s, i))
+        i = i + 1
+    return crc24_openpgp_bytes(bytes)

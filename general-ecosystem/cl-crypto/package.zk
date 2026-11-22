@@ -1,0 +1,6 @@
+name: "cl-crypto"
+version: "0.1.0"
+description: "Cryptography utilities for cluster-lang"
+license: "MIT-Conditional"
+author: "Cluster Authors"
+dependencies: []

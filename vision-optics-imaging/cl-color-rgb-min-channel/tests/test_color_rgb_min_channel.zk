@@ -1,0 +1,13 @@
+// cl-color-rgb-min-channel: Test Suite
+import "../c_min.zk"
+
+fn test_col():
+    res := rgb_min_channel(0.2, 0.8, 0.5)
+    diff := res - 0.2000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.001: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_col()
+    print("✓ All tests passed for cl-color-rgb-min-channel!")

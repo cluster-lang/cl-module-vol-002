@@ -1,0 +1,11 @@
+// cl-color-rgb-lighten: Test Suite
+import "../c_light.zk"
+
+fn test_c_light():
+    if color_blend_lighten(100, 200) != 200: sys_exit(1)
+    if color_blend_lighten(250, 50) != 250: sys_exit(1)
+    print("test_c_light passed")
+
+fn main():
+    test_c_light()
+    print("✓ All tests passed for cl-color-rgb-lighten!")

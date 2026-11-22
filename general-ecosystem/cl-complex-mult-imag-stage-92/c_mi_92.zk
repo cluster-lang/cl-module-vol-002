@@ -1,0 +1,6 @@
+// cl-complex-mult-imag-stage-92: Complex Multiplication Imaginary Component Stage 92
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn complex_mult_imag_92(a: float, b: float, c: float, d: float) -> float:
+    return (a * d + b * c) * 92.0

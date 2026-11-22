@@ -1,0 +1,11 @@
+// cl-crypto-salsa20-step-stage-70: Test Suite
+import "../s20_st_70.zk"
+
+fn test_run():
+    res := salsa20_step_70(1000, 2000, 500)
+    if res != 1536500: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-salsa20-step-stage-70!")

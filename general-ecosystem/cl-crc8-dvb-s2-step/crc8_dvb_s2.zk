@@ -1,0 +1,12 @@
+// cl-crc8-dvb-s2-step: CRC-8 DVB-S2 (x^8 + x^7 + x^6 + x^4 + x^2 + 1) Single Byte Step
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc8_dvb_s2_step(crc: int, byte_val: int) -> int:
+    c := (crc ^ (byte_val & 255)) & 255
+    bit := 0
+    while bit < 8:
+        if (c & 128) != 0: c = ((c << 1) ^ 213) & 255
+        else: c = (c << 1) & 255
+        bit = bit + 1
+    return c

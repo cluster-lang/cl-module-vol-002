@@ -1,0 +1,12 @@
+// cl-crc8-gsm-b-step: CRC-8 GSM B (x^8 + x^5 + x^4 + x^3 + x^2 + 1) Single Byte Step
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc8_gsm_b_step(crc: int, byte_val: int) -> int:
+    c := (crc ^ (byte_val & 255)) & 255
+    bit := 0
+    while bit < 8:
+        if (c & 128) != 0: c = ((c << 1) ^ 77) & 255
+        else: c = (c << 1) & 255
+        bit = bit + 1
+    return c

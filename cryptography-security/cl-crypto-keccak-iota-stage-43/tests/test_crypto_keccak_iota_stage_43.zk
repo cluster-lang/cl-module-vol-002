@@ -1,0 +1,11 @@
+// cl-crypto-keccak-iota-stage-43: Test Suite
+import "../kc_io_43.zk"
+
+fn test_run():
+    res := keccak_iota_43(55555, 12345)
+    if res != 59749: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-keccak-iota-stage-43!")

@@ -1,0 +1,11 @@
+// cl-comp-golomb-quotient-stage-43: Test Suite
+import "../gol_q_43.zk"
+
+fn test_run():
+    res := golomb_quotient_43(430, 10)
+    if res != 43: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-golomb-quotient-stage-43!")

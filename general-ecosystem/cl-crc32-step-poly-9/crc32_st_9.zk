@@ -1,0 +1,8 @@
+// cl-crc32-step-poly-9: CRC-32 Single Bit Transition Stage 9
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32_bit_step_9(crc: int, bit: int) -> int:
+    if ((crc ^ bit) & 1) != 0:
+        return ((crc >> 1) ^ 3988336929) & 4294967295
+    return (crc >> 1) & 4294967295

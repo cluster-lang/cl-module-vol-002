@@ -1,0 +1,23 @@
+// cl-crc16-genibus-core: CRC-16 Genibus Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_genibus_bytes(data: vector[int]) -> int:
+    poly := 4129 // 0x1021
+    crc := 65535 // 0xFFFF
+    mask16 := 65535
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = (crc ^ (b << 8)) & mask16
+        bit = 0
+        while bit < 8:
+            if (crc & 32768) != 0:
+                crc = (((crc << 1) & mask16) ^ poly) & mask16
+            else:
+                crc = (crc << 1) & mask16
+            bit = bit + 1
+        i = i + 1
+    return (crc ^ mask16) & mask16

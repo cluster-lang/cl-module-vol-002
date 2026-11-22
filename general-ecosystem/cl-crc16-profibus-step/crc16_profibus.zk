@@ -1,0 +1,12 @@
+// cl-crc16-profibus-step: CRC-16 PROFIBUS Single Byte Update Step
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_profibus_step(crc: int, byte_val: int) -> int:
+    c := (crc ^ (byte_val & 255)) & 65535
+    bit := 0
+    while bit < 8:
+        if (c & 1) != 0: c = ((c >> 1) ^ 47873) & 65535
+        else: c = (c >> 1) & 65535
+        bit = bit + 1
+    return c

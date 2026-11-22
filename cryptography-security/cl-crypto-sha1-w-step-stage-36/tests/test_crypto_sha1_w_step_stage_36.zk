@@ -1,0 +1,11 @@
+// cl-crypto-sha1-w-step-stage-36: Test Suite
+import "../sha1_w_36.zk"
+
+fn test_run():
+    res := sha1_w_step_36(10, 20, 30, 40)
+    if res != 116: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-sha1-w-step-stage-36!")

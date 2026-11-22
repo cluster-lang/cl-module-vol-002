@@ -1,0 +1,11 @@
+// cl-crc32-step-poly-21: Test Suite
+import "../crc32_st_21.zk"
+
+fn test_run():
+    res := crc32_bit_step_21(1, 0)
+    if res != 3988486029: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc32-step-poly-21!")

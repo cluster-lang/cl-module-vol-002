@@ -1,0 +1,11 @@
+// cl-color-rgb-manhattan-dist: Test Suite
+import "../c_man_dist.zk"
+
+fn test_c_man_dist():
+    d := color_rgb_manhattan(10, 20, 30, 20, 30, 40)
+    if d != 30: sys_exit(1)
+    print("test_c_man_dist passed")
+
+fn main():
+    test_c_man_dist()
+    print("✓ All tests passed for cl-color-rgb-manhattan-dist!")

@@ -1,0 +1,13 @@
+// cl-crc32-bzip2: Test Suite
+import "../crc32_bzip2.zk"
+
+fn test_crc32_bzip2():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_bzip2_bytes(bytes)
+    // CRC-32/BZIP2 of "123456789" is 0xFC891918 (4236843288)
+    if c != 4236843288: sys_exit(1)
+    print("test_crc32_bzip2 passed: CRC-32/BZIP2 0xFC891918 verified")
+
+fn main():
+    test_crc32_bzip2()
+    print("✓ All tests passed for cl-crc32-bzip2!")

@@ -1,0 +1,8 @@
+// cl-crypto-salsa20-step-stage-1: Salsa20 Quarter Round Step Stage 1
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn salsa20_step_1(b: int, c: int, a: int) -> int:
+    sum := (b + c) & 4294967295
+    rot := ((sum << 7) | ((sum >> 25) & 4294967295)) & 4294967295
+    return a ^ rot

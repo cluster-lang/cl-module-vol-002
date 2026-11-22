@@ -1,0 +1,11 @@
+// cl-crc32-posix: Test Suite
+import "../crc32_posix.zk"
+
+fn test_crc32_posix():
+    c := crc32_posix_str("123456789")
+    if c != 930766865: sys_exit(1) // 0x377A6011
+    print("test_crc32_posix passed: official POSIX cksum 0x377A6011 verified")
+
+fn main():
+    test_crc32_posix()
+    print("✓ All tests passed for cl-crc32-posix!")

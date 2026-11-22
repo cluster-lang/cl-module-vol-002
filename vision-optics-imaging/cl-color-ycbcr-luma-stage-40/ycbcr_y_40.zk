@@ -1,0 +1,6 @@
+// cl-color-ycbcr-luma-stage-40: ITU Luma Transfer Stage 40
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn ycbcr_luma_40(r: float, g: float, b: float) -> float:
+    return 0.2526 * r + 0.7152 * g + 0.0722 * b

@@ -1,0 +1,13 @@
+// cl-comm-raised-cosine-stage-73: Test Suite
+import "../rc_sinc_73.zk"
+
+fn test_run():
+    res := raised_cosine_tap_73(0.5)
+    diff := res - 69.9583
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-raised-cosine-stage-73!")

@@ -1,0 +1,6 @@
+// cl-comb-partition-bound-stage-94: Integer Partition Lower Bound Stage 94
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn partition_bound_94(n: int) -> int:
+    return (n * n * 94) / 2

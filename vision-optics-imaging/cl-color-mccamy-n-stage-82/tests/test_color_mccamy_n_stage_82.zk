@@ -1,0 +1,13 @@
+// cl-color-mccamy-n-stage-82: Test Suite
+import "../mcc_n_82.zk"
+
+fn test_run():
+    res := mccamy_n_factor_82(0.4320, 0.0858)
+    diff := res - 82.0000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-color-mccamy-n-stage-82!")

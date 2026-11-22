@@ -1,0 +1,13 @@
+// cl-color-delta-e-stage-1: Test Suite
+import "../c_de_1.zk"
+
+fn test_run():
+    res := delta_e_comp_1(1.0, 2.0, 2.0)
+    diff := res - 9.0000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-color-delta-e-stage-1!")

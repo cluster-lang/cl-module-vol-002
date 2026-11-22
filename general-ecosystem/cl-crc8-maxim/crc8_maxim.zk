@@ -1,0 +1,22 @@
+// cl-crc8-maxim: 1-Wire DALLAS/MAXIM CRC-8 Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc8_maxim_bytes(data: vector[int]) -> int:
+    poly := 140 // 0x8C (0x31 reflected)
+    crc := 0
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = ((crc >> 1) ^ poly) & 255
+            else:
+                crc = (crc >> 1) & 255
+            bit = bit + 1
+        i = i + 1
+    return crc

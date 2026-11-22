@@ -1,0 +1,11 @@
+// cl-cookie: Pure Cluster HTTP Cookie Formatter
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn cookie_format(name: string, val: string, path: string, is_secure: bool, is_http_only: bool) -> string:
+    res := name + "=" + val + "; Path=" + path
+    if is_secure:
+        res = res + "; Secure"
+    if is_http_only:
+        res = res + "; HttpOnly"
+    return res

@@ -1,0 +1,8 @@
+// cl-comm-qam16-dist-sq-stage-68: QAM-16 Constellation Distance Squared Stage 68
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn qam16_dist_sq_68(i_rx: float, q_rx: float, i_sym: float, q_sym: float) -> float:
+    di := i_rx - i_sym
+    dq := q_rx - q_sym
+    return (di*di + dq*dq) * 68.0

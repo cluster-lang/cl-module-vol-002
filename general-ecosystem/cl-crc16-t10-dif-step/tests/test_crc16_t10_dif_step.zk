@@ -1,0 +1,11 @@
+// cl-crc16-t10-dif-step: Test Suite
+import "../crc16_t10_dif.zk"
+
+fn test_run():
+    res := crc16_t10_dif_step(0, 1)
+    if res != 56355: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-t10-dif-step!")

@@ -1,0 +1,11 @@
+// cl-crypto-argon2-mix-stage-76: Test Suite
+import "../arg_mx_76.zk"
+
+fn test_run():
+    res := argon2_mix_76(100000, 200000)
+    if res != 299944: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-argon2-mix-stage-76!")

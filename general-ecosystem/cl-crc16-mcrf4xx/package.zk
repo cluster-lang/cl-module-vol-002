@@ -1,0 +1,10 @@
+// cl-crc16-mcrf4xx Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-crc16-mcrf4xx"
+version := "1.0.0"
+description := "MCRF4XX CRC-16 Checksum Engine"
+main := "mcrf4xx.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

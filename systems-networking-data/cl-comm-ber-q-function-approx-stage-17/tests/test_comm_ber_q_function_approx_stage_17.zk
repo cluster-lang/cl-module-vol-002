@@ -1,0 +1,13 @@
+// cl-comm-ber-q-function-approx-stage-17: Test Suite
+import "../wc_br_17.zk"
+
+fn test_run():
+    res := ber_approx_17(0.4)
+    diff := res - 6.8000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-ber-q-function-approx-stage-17!")

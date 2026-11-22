@@ -1,0 +1,7 @@
+// cl-crypto-crc24-step-stage-97: CRC-24 OpenPGP Transition Stage 97
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc24_step_97(crc: int, byte_in: int) -> int:
+    c := ((crc << 8) ^ byte_in) & 16777215
+    return (c ^ 8801531 ^ 97) & 16777215

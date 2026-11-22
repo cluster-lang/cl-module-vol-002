@@ -1,0 +1,12 @@
+// cl-cron: Test Suite
+import "../cron.zk"
+
+fn test_cron():
+    p := CronPattern(30, 14, -1, -1, 5) // 14:30 on Friday
+    if not cron_matches(p, 30, 14, 22, 11, 5): sys_exit(1)
+    if cron_matches(p, 31, 14, 22, 11, 5): sys_exit(1)
+    print("test_cron passed: pattern matching verified")
+
+fn main():
+    test_cron()
+    print("✓ All tests passed for cl-cron!")

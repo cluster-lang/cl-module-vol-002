@@ -1,0 +1,11 @@
+// cl-crc16-en13757-step: Test Suite
+import "../crc16_en13757.zk"
+
+fn test_run():
+    res := crc16_en13757_step(0, 1)
+    if res != 6266: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-en13757-step!")

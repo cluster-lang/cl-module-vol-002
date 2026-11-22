@@ -1,0 +1,14 @@
+// cl-convex-hull: Test Suite
+import "../convex_hull.zk"
+
+fn test_hull():
+    p1 := Point2D(0, 0)
+    p2 := Point2D(4, 4)
+    p3 := Point2D(1, 2)
+    o := orientation(p1, p2, p3)
+    if o != 2: sys_exit(1) // Counter-clockwise turn
+    print("test_hull passed: orientation predicate verified")
+
+fn main():
+    test_hull()
+    print("✓ All tests passed for cl-convex-hull!")

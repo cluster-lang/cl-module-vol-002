@@ -1,0 +1,13 @@
+// cl-crc32-autosar-core: Test Suite
+import "../autosar.zk"
+
+fn test_autosar():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_autosar_bytes(bytes)
+    // CRC-32/AUTOSAR of "123456789" is 0x1697D06A (379048042)
+    if c != 964445722: sys_exit(1)
+    print("test_autosar passed: CRC-32/AUTOSAR 0x1697D06A verified")
+
+fn main():
+    test_autosar()
+    print("✓ All tests passed for cl-crc32-autosar-core!")

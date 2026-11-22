@@ -1,0 +1,10 @@
+// cl-crypto-sha256-sigma0: SHA-256 Small Sigma 0 Function
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn sha256_sigma0(x: int) -> int:
+    u := x & 4294967295
+    r7 := ((u >> 7) | ((u << 25) & 4294967295)) & 4294967295
+    r18 := ((u >> 18) | ((u << 14) & 4294967295)) & 4294967295
+    s3 := u >> 3
+    return (r7 ^ r18 ^ s3) & 4294967295

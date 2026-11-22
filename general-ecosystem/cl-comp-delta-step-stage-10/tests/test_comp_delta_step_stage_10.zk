@@ -1,0 +1,11 @@
+// cl-comp-delta-step-stage-10: Test Suite
+import "../dlt_st_10.zk"
+
+fn test_run():
+    res := delta_step_10(110, 100)
+    if res != 10: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-delta-step-stage-10!")

@@ -1,0 +1,10 @@
+// cl-color-rgb8-unpack-a: Test Suite
+import "../c_un_a.zk"
+
+fn test_c_un_a():
+    if color_unpack_a(67174915) != 4: sys_exit(1)
+    print("test_c_un_a passed")
+
+fn main():
+    test_c_un_a()
+    print("✓ All tests passed for cl-color-rgb8-unpack-a!")

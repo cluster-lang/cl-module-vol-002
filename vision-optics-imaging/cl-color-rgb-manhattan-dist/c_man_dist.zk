@@ -1,0 +1,9 @@
+// cl-color-rgb-manhattan-dist: RGB Manhattan City-Block Distance
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_rgb_manhattan(r1: int, g1: int, b1: int, r2: int, g2: int, b2: int) -> int:
+    dr := r1 - r2; if dr < 0: dr = 0 - dr
+    dg := g1 - g2; if dg < 0: dg = 0 - dg
+    db := b1 - b2; if db < 0: db = 0 - db
+    return dr + dg + db

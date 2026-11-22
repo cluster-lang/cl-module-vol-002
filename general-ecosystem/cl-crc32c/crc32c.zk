@@ -1,0 +1,35 @@
+// cl-crc32c: Castagnoli CRC-32C Checksum Engine (RFC 3720 / iSCSI)
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32c_update(crc: int, b: int) -> int:
+    mask32 := 4294967295
+    poly := 2197175160 // 0x82F63B78 reflected polynomial
+    c := (crc ^ (b & 255)) & mask32
+    i := 0
+    while i < 8:
+        if (c & 1) != 0:
+            c = ((c >> 1) ^ poly) & mask32
+        else:
+            c = (c >> 1) & mask32
+        i = i + 1
+    return c & mask32
+
+fn crc32c_bytes(data: vector[int]) -> int:
+    mask32 := 4294967295
+    crc := mask32
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        crc = crc32c_update(crc, data[i])
+        i = i + 1
+    return (crc ^ mask32) & mask32
+
+fn crc32c_str(s: string) -> int:
+    bytes: vector[int] := []
+    i := 0
+    slen := len(s)
+    while i < slen:
+        bytes.push(byte_at(s, i))
+        i = i + 1
+    return crc32c_bytes(bytes)

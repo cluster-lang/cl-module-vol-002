@@ -1,0 +1,6 @@
+// cl-color-ycbcr-luma-stage-23: ITU Luma Transfer Stage 23
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn ycbcr_luma_23(r: float, g: float, b: float) -> float:
+    return 0.2356 * r + 0.7152 * g + 0.0722 * b

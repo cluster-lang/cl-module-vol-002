@@ -1,0 +1,11 @@
+// cl-crypto-present-sbox-stage-42: Test Suite
+import "../prs_sb_42.zk"
+
+fn test_run():
+    res := present_sbox_42(10)
+    if res != 15: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-present-sbox-stage-42!")

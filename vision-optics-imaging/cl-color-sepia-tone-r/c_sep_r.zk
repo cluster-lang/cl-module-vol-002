@@ -1,0 +1,8 @@
+// cl-color-sepia-tone-r: Sepia Tone Red Channel Transform
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn sepia_r(r: float, g: float, b: float) -> float:
+    res := 0.393 * r + 0.769 * g + 0.189 * b
+    if res > 1.0: return 1.0
+    return res

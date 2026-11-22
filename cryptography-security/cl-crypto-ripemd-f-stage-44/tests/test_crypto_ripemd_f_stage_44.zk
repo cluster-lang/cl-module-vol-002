@@ -1,0 +1,11 @@
+// cl-crypto-ripemd-f-stage-44: Test Suite
+import "../rmd_f_44.zk"
+
+fn test_run():
+    res := ripemd_f_44(15, 240, 85)
+    if res != 134: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-ripemd-f-stage-44!")

@@ -1,0 +1,8 @@
+// cl-crypto-present-sbox-stage-22: PRESENT Cipher 4-bit S-Box Stage 22
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn present_sbox_22(x: int) -> int:
+    u := x & 15
+    if u == 6: return 10
+    return 0

@@ -1,0 +1,12 @@
+// cl-color-rgb-brightness: Test Suite
+import "../c_bright.zk"
+
+fn test_c_bright():
+    if color_adjust_brightness(200, 100) != 255: sys_exit(1)
+    if color_adjust_brightness(50, -100) != 0: sys_exit(1)
+    if color_adjust_brightness(100, 25) != 125: sys_exit(1)
+    print("test_c_bright passed")
+
+fn main():
+    test_c_bright()
+    print("✓ All tests passed for cl-color-rgb-brightness!")

@@ -1,0 +1,11 @@
+// cl-crypto-ascon-round-const-6: Test Suite
+import "../ascon_c_6.zk"
+
+fn test_run():
+    res := ascon_round_const_6(1000000)
+    if res != 1000090: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-ascon-round-const-6!")

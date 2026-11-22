@@ -1,0 +1,8 @@
+// cl-color-rgb-clamp-unit: Unit Range Float Clamper [0.0, 1.0]
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_clamp_unit(v: float) -> float:
+    if v < 0.0: return 0.0
+    if v > 1.0: return 1.0
+    return v

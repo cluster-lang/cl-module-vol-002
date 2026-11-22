@@ -1,0 +1,11 @@
+// cl-cpu-alu-flags-stage-8: Test Suite
+import "../alu_f_8.zk"
+
+fn test_run():
+    res := alu_flags_8bit_8(128)
+    if res != 1: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-cpu-alu-flags-stage-8!")

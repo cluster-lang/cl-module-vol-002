@@ -1,0 +1,8 @@
+// cl-color-rgb8-pack-rgba: 32-bit RGBA Word Packer
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_pack_rgba(r: int, g: int, b: int, a: int) -> int:
+    mask32 := 4294967295
+    p := ((a & 255) << 24) | ((r & 255) << 16) | ((g & 255) << 8) | (b & 255)
+    return p & mask32

@@ -1,0 +1,13 @@
+// cl-comp-dct8-cosine-stage-42: Test Suite
+import "../dct8_c_42.zk"
+
+fn test_run():
+    res := dct8_basis_val_42(2.0)
+    diff := res - 29.7024
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-dct8-cosine-stage-42!")

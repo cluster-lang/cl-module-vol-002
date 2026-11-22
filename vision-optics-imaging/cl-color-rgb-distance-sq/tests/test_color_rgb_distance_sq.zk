@@ -1,0 +1,11 @@
+// cl-color-rgb-distance-sq: Test Suite
+import "../c_dist_sq.zk"
+
+fn test_c_dist_sq():
+    d_sq := color_rgb_dist_sq(0, 0, 0, 3, 4, 0)
+    if d_sq != 25: sys_exit(1)
+    print("test_c_dist_sq passed")
+
+fn main():
+    test_c_dist_sq()
+    print("✓ All tests passed for cl-color-rgb-distance-sq!")

@@ -1,0 +1,13 @@
+// cl-crc16-bupass: Test Suite
+import "../bu_pass.zk"
+
+fn test_bu_pass():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_bupass_bytes(bytes)
+    // CRC-16/BU-PASS of "123456789" is 0xFEE8 (65256)
+    if c != 65256: sys_exit(1)
+    print("test_bu_pass passed: CRC-16/BU-PASS 0xFEE8 verified")
+
+fn main():
+    test_bu_pass()
+    print("✓ All tests passed for cl-crc16-bupass!")

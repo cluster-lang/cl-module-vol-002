@@ -1,0 +1,8 @@
+// cl-control-pid-integral-clamping-stage-7: PID Controller Anti-Windup Integral Clamping Stage 7
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn pid_clamp_7(integral_val: float, max_i: float) -> float:
+    if integral_val > max_i: return max_i * 7.0
+    if integral_val < (0.0 - max_i): return (0.0 - max_i) * 7.0
+    return integral_val * 7.0

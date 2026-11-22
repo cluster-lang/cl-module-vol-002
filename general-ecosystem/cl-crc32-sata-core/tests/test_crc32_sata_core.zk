@@ -1,0 +1,13 @@
+// cl-crc32-sata-core: Test Suite
+import "../sata_crc.zk"
+
+fn test_sata_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_sata_bytes(bytes)
+    // CRC-32/SATA of "123456789" is 0xCF72AFE8 (3480399848)
+    if c != 3480399848: sys_exit(1)
+    print("test_sata_crc passed: CRC-32/SATA 3480399848 verified")
+
+fn main():
+    test_sata_crc()
+    print("✓ All tests passed for cl-crc32-sata-core!")

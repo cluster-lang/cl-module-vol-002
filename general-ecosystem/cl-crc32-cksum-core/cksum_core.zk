@@ -1,0 +1,36 @@
+// cl-crc32-cksum-core: POSIX cksum CRC-32 Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32_cksum_bytes(data: vector[int]) -> int:
+    poly := 79764919 // 0x04C11DB7
+    crc := 0
+    mask32 := 4294967295
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = (crc ^ (b << 24)) & mask32
+        bit = 0
+        while bit < 8:
+            if (crc & 2147483648) != 0:
+                crc = (((crc << 1) & mask32) ^ poly) & mask32
+            else:
+                crc = (crc << 1) & mask32
+            bit = bit + 1
+        i = i + 1
+    // Append length in POSIX cksum
+    len_val := dlen
+    while len_val > 0:
+        b_len := len_val & 255
+        crc = (crc ^ (b_len << 24)) & mask32
+        bit = 0
+        while bit < 8:
+            if (crc & 2147483648) != 0:
+                crc = (((crc << 1) & mask32) ^ poly) & mask32
+            else:
+                crc = (crc << 1) & mask32
+            bit = bit + 1
+        len_val = len_val >> 8
+    return (crc ^ mask32) & mask32

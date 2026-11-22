@@ -1,0 +1,10 @@
+// cl-crc32 Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-crc32"
+version := "1.0.0"
+description := "High-Performance Pure Cluster IEEE 802.3 CRC-32 Checksum Algorithm"
+main := "crc32.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

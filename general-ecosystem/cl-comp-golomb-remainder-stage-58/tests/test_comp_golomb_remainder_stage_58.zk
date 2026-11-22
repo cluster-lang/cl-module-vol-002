@@ -1,0 +1,11 @@
+// cl-comp-golomb-remainder-stage-58: Test Suite
+import "../gol_r_58.zk"
+
+fn test_run():
+    res := golomb_remainder_58(583, 10)
+    if res != 3: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-golomb-remainder-stage-58!")

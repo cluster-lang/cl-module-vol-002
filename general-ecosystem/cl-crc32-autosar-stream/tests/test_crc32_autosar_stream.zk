@@ -1,0 +1,17 @@
+// cl-crc32-autosar-stream: Test Suite
+import "../autosar_crc.zk"
+
+fn test_autosar_stream():
+    chunk1: vector[int] := [49, 50, 51, 52]
+    chunk2: vector[int] := [53, 54, 55, 56, 57]
+    c := crc32_autosar_init()
+    c = crc32_autosar_update(c, chunk1)
+    c = crc32_autosar_update(c, chunk2)
+    res := crc32_autosar_finalize(c)
+    // CRC-32/AUTOSAR of "123456789" is 0x1697D06A (379048042)
+    if res != 379048042: sys_exit(1)
+    print("test_autosar_stream passed: CRC-32/AUTOSAR 379048042 verified")
+
+fn main():
+    test_autosar_stream()
+    print("✓ All tests passed for cl-crc32-autosar-stream!")

@@ -1,0 +1,11 @@
+// cl-cookie: Test Suite
+import "../cookie.zk"
+
+fn test_cookie():
+    c := cookie_format("session_id", "abc123xyz", "/", true, true)
+    if c != "session_id=abc123xyz; Path=/; Secure; HttpOnly": sys_exit(1)
+    print("test_cookie passed: Set-Cookie formatting verified")
+
+fn main():
+    test_cookie()
+    print("✓ All tests passed for cl-cookie!")

@@ -1,0 +1,7 @@
+// cl-crypto-sha1-w-step-stage-40: SHA-1 Message Schedule Word Stage 40
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn sha1_w_step_40(w3: int, w8: int, w14: int, w16: int) -> int:
+    x := (w3 ^ w8 ^ w14 ^ w16) & 4294967295
+    return (((x << 1) | (x >> 31)) & 4294967295) ^ 40

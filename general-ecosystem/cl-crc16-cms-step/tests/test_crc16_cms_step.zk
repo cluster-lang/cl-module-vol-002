@@ -1,0 +1,11 @@
+// cl-crc16-cms-step: Test Suite
+import "../crc16_cms.zk"
+
+fn test_run():
+    res := crc16_cms_step(0, 1)
+    if res != 55090: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-cms-step!")

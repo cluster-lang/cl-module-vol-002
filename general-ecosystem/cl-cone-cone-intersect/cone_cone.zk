@@ -1,0 +1,9 @@
+// cl-cone-cone-intersect: 3D Cone-Cone Proximity Bounding Test
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn cone_apex_distance_sq(a1x: float, a1y: float, a1z: float, a2x: float, a2y: float, a2z: float) -> float:
+    dx := a2x - a1x
+    dy := a2y - a1y
+    dz := a2z - a1z
+    return (dx * dx) + (dy * dy) + (dz * dz)

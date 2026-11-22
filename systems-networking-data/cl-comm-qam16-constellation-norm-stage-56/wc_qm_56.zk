@@ -1,0 +1,6 @@
+// cl-comm-qam16-constellation-norm-stage-56: 16-QAM Symbol Complex Energy Magnitude Stage 56
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn qam16_energy_56(i_val: float, q_val: float) -> float:
+    return (i_val * i_val + q_val * q_val) * 56.0

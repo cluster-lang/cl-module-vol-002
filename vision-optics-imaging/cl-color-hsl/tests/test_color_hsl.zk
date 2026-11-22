@@ -1,0 +1,11 @@
+// cl-color-hsl: Test Suite
+import "../color_hsl.zk"
+
+fn test_hsl():
+    c := hsl_to_grayscale(HSLColor(0, 0, 50))
+    if c.r != 127 or c.g != 127 or c.b != 127: sys_exit(1)
+    print("test_hsl passed: HSL grayscale conversion verified")
+
+fn main():
+    test_hsl()
+    print("✓ All tests passed for cl-color-hsl!")

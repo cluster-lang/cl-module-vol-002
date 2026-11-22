@@ -1,0 +1,6 @@
+// cl-comm-rayleigh-fading-power-stage-83: Rayleigh Multipath Channel Received Power Stage 83
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rayleigh_power_83(h_re: float, h_im: float, p_tx: float) -> float:
+    return ((h_re * h_re + h_im * h_im) * p_tx) * 83.0

@@ -1,0 +1,6 @@
+// cl-color-rgb8-unpack-a: RGBA Word Alpha Channel Unpacker
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_unpack_a(rgba: int) -> int:
+    return (rgba >> 24) & 255

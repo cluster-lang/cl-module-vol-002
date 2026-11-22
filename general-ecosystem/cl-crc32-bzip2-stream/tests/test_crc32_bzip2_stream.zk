@@ -1,0 +1,13 @@
+// cl-crc32-bzip2-stream: Test Suite
+import "../bzip2_stream.zk"
+
+fn test_bzip2_stream():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_bzip2_chunk(4294967295, bytes)
+    c_final := (c ^ 4294967295) & 4294967295
+    if c_final != 4236843288: sys_exit(1)
+    print("test_bzip2_stream passed: chunked BZIP2 CRC verified")
+
+fn main():
+    test_bzip2_stream()
+    print("✓ All tests passed for cl-crc32-bzip2-stream!")

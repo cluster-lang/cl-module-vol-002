@@ -1,0 +1,10 @@
+// cl-color-exposure-scale Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-color-exposure-scale"
+version := "0.1.0"
+description := "Exposure Multiplier with Saturation Clamp"
+main := "c_expo.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

@@ -1,0 +1,6 @@
+// cl-complex-mult-real-stage-30: Complex Multiplication Real Component Stage 30
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn complex_mult_real_30(a: float, b: float, c: float, d: float) -> float:
+    return (a * c - b * d) * 30.0

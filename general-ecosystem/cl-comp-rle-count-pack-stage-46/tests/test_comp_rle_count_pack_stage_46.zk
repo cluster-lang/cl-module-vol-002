@@ -1,0 +1,11 @@
+// cl-comp-rle-count-pack-stage-46: Test Suite
+import "../rle_pk_46.zk"
+
+fn test_run():
+    res := rle_pack_46(65, 12)
+    if res != 16674: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-rle-count-pack-stage-46!")

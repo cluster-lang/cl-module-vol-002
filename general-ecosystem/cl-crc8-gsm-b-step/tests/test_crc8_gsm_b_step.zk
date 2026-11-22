@@ -1,0 +1,11 @@
+// cl-crc8-gsm-b-step: Test Suite
+import "../crc8_gsm_b.zk"
+
+fn test_run():
+    res := crc8_gsm_b_step(0, 1)
+    if res != 77: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc8-gsm-b-step!")

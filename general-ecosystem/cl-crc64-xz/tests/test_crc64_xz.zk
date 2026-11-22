@@ -1,0 +1,13 @@
+// cl-crc64-xz: Test Suite
+import "../crc64_xz.zk"
+
+fn test_crc64_xz():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57] // "123456789"
+    c := crc64_xz_bytes(bytes)
+    // CRC-64/XZ of "123456789" is 0x995DC9BBDF1939FA -> signed: -7395533204333446662
+    if c != -7395533204333446662: sys_exit(1)
+    print("test_crc64_xz passed: standard XZ checksum verified")
+
+fn main():
+    test_crc64_xz()
+    print("✓ All tests passed for cl-crc64-xz!")

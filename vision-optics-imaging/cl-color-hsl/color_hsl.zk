@@ -1,0 +1,18 @@
+// cl-color-hsl: Pure Cluster HSL to RGB Simplified Converter
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+model HSLColor:
+    h: int // 0..360
+    s: int // 0..100
+    l: int // 0..100
+
+model RGBColor:
+    r: int
+    g: int
+    b: int
+
+fn hsl_to_grayscale(hsl: HSLColor) -> RGBColor:
+    // If saturation is 0, RGB = lightness
+    v := (hsl.l * 255) / 100
+    return RGBColor(v, v, v)

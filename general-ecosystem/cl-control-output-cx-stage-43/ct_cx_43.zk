@@ -1,0 +1,6 @@
+// cl-control-output-cx-stage-43: Linear State-Space Sensor Output Projection Stage 43
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn state_cx_43(c: float, x: float, d: float, u: float) -> float:
+    return (c * x + d * u) * 43.0

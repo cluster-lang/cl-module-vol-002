@@ -1,0 +1,6 @@
+// cl-crypto-keccak-rho-stage-71: Keccak Rho 32-bit Rotate Offset Stage 71
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn keccak_rho_71(w: int) -> int:
+    return (((w << 3) | (w >> 29)) & 2147483647) + 71

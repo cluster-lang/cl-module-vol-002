@@ -1,0 +1,6 @@
+// cl-crypto-md5-aux-step-10: MD5 G Auxiliary Step 10
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn md5_step_10(b: int, c: int, d: int) -> int:
+    return (b & d) | (c & (~d))

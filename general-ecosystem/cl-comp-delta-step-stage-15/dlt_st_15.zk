@@ -1,0 +1,6 @@
+// cl-comp-delta-step-stage-15: 1D Delta Compression Differencing Stage 15
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn delta_step_15(curr: int, prev: int) -> int:
+    return curr - prev

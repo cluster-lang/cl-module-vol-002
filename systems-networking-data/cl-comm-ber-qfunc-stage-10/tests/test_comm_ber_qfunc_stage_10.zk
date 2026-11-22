@@ -1,0 +1,13 @@
+// cl-comm-ber-qfunc-stage-10: Test Suite
+import "../ber_qf_10.zk"
+
+fn test_run():
+    res := ber_qfunc_approx_10(0.2)
+    diff := res - 3.9096
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-ber-qfunc-stage-10!")

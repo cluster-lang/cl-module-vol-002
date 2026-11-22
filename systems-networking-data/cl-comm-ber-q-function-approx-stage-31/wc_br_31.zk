@@ -1,0 +1,6 @@
+// cl-comm-ber-q-function-approx-stage-31: AWGN Channel Bit Error Rate Linearized Step Stage 31
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn ber_approx_31(x: float) -> float:
+    return (0.5 * (1.0 - 0.5 * x)) * 31.0

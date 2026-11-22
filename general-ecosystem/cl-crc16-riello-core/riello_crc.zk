@@ -1,0 +1,23 @@
+// cl-crc16-riello-core: CRC-16 Riello Protocol Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_riello_bytes(data: vector[int]) -> int:
+    poly := 33800 // 0x8408 (0x1021 reflected)
+    crc := 45738 // 0xB2AA
+    mask16 := 65535
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = ((crc >> 1) ^ poly) & mask16
+            else:
+                crc = (crc >> 1) & mask16
+            bit = bit + 1
+        i = i + 1
+    return crc & mask16

@@ -1,0 +1,11 @@
+// cl-crc32-step-poly-39: Test Suite
+import "../crc32_st_39.zk"
+
+fn test_run():
+    res := crc32_bit_step_39(1, 0)
+    if res != 3988773775: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc32-step-poly-39!")

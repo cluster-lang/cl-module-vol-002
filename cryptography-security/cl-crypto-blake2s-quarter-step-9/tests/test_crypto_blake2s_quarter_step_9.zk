@@ -1,0 +1,11 @@
+// cl-crypto-blake2s-quarter-step-9: Test Suite
+import "../b2s_q_9.zk"
+
+fn test_run():
+    res := blake2s_step_9(12345, 67890)
+    if res != 811139072: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-blake2s-quarter-step-9!")

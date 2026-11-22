@@ -1,0 +1,11 @@
+// cl-crypto-rotr32-13: Test Suite
+import "../rotr_13.zk"
+
+fn test_run():
+    res := rotr32_13(305419896)
+    if res != 3015741858: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-rotr32-13!")

@@ -1,0 +1,11 @@
+// cl-crypto-hkdf-expand-tag-stage-52: Test Suite
+import "../hk_exp_52.zk"
+
+fn test_run():
+    res := hkdf_expand_tag_52(5)
+    if res != 57: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-hkdf-expand-tag-stage-52!")

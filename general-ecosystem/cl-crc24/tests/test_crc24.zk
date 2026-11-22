@@ -1,0 +1,11 @@
+// cl-crc24: Test Suite
+import "../crc24.zk"
+
+fn test_crc24():
+    c := crc24_str("123456789")
+    if c != 2215682: sys_exit(1) // 0x21CF02
+    print("test_crc24 passed: RFC 4880 OpenPGP 0x21CF02 verified")
+
+fn main():
+    test_crc24()
+    print("✓ All tests passed for cl-crc24!")

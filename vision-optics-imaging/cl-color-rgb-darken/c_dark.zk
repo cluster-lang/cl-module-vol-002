@@ -1,0 +1,10 @@
+// cl-color-rgb-darken: Darken Minimum Channel Comparator
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_blend_darken(c1: int, c2: int) -> int:
+    v1 := c1 & 255
+    v2 := c2 & 255
+    if v2 < v1:
+        return v2
+    return v1

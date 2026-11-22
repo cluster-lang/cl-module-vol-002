@@ -1,0 +1,11 @@
+// cl-crypto-keccak-pi-stage-1: Test Suite
+import "../kc_pi_1.zk"
+
+fn test_run():
+    res := keccak_pi_1(2, 3)
+    if res != 4: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-keccak-pi-stage-1!")

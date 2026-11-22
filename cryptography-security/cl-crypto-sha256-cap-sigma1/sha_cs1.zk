@@ -1,0 +1,10 @@
+// cl-crypto-sha256-cap-sigma1: SHA-256 Capital Sigma 1 Function
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn sha256_cap_sigma1(x: int) -> int:
+    u := x & 4294967295
+    r6 := ((u >> 6) | ((u << 26) & 4294967295)) & 4294967295
+    r11 := ((u >> 11) | ((u << 21) & 4294967295)) & 4294967295
+    r25 := ((u >> 25) | ((u << 7) & 4294967295)) & 4294967295
+    return (r6 ^ r11 ^ r25) & 4294967295

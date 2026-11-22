@@ -1,0 +1,11 @@
+// cl-crc8-smbus: Test Suite
+import "../crc8_smbus.zk"
+
+fn test_crc8_smbus():
+    c := crc8_smbus_str("123456789")
+    if c != 244: sys_exit(1) // 0xF4
+    print("test_crc8_smbus passed: official SMBus PEC 0xF4 verified")
+
+fn main():
+    test_crc8_smbus()
+    print("✓ All tests passed for cl-crc8-smbus!")

@@ -1,0 +1,11 @@
+// cl-crc32-step-poly-7: Test Suite
+import "../crc32_st_7.zk"
+
+fn test_run():
+    res := crc32_bit_step_7(1, 0)
+    if res != 3988378287: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc32-step-poly-7!")

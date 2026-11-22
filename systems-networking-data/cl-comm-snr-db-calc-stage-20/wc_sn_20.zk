@@ -1,0 +1,6 @@
+// cl-comm-snr-db-calc-stage-20: Signal to Noise Ratio Linear Scalar Factor Stage 20
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn snr_linear_factor_20(p_sig: float, p_noise: float) -> float:
+    return (p_sig / p_noise) * 20.0

@@ -1,0 +1,12 @@
+// cl-color-rgb8-pack-rgba: Test Suite
+import "../c_pack.zk"
+
+fn test_c_pack():
+    p := color_pack_rgba(1, 2, 3, 4)
+    // (4<<24) | (1<<16) | (2<<8) | 3 = 67174915
+    if p != 67174915: sys_exit(1)
+    print("test_c_pack passed")
+
+fn main():
+    test_c_pack()
+    print("✓ All tests passed for cl-color-rgb8-pack-rgba!")

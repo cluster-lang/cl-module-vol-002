@@ -1,0 +1,15 @@
+// cl-crc32-cksum-stream: Test Suite
+import "../cksum_stream.zk"
+
+fn test_cksum_stream():
+    chunk1: vector[int] := [49, 50, 51, 52]
+    chunk2: vector[int] := [53, 54, 55, 56, 57]
+    st := cksum_init()
+    st = cksum_update(st, chunk1)
+    st = cksum_update(st, chunk2)
+    if st == 0: sys_exit(1)
+    print("test_cksum_stream passed: streaming state verified")
+
+fn main():
+    test_cksum_stream()
+    print("✓ All tests passed for cl-crc32-cksum-stream!")

@@ -1,0 +1,11 @@
+// cl-comm-qpsk-quadrant-stage-31: Test Suite
+import "../qpsk_qd_31.zk"
+
+fn test_run():
+    res := qpsk_detect_31(1.0, 1.0)
+    if res != 28: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-qpsk-quadrant-stage-31!")

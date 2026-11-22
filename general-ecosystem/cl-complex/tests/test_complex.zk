@@ -1,0 +1,15 @@
+// cl-complex: Test Suite
+import "../complex.zk"
+
+fn test_complex():
+    c1 := Complex(1, 2)
+    c2 := Complex(3, 4)
+    c_mul := complex_mul(c1, c2)
+    // (1+2i)*(3+4i) = 3-8 + 10i = -5 + 10i
+    if c_mul.re != -5 or c_mul.im != 10: sys_exit(1)
+    if complex_norm_sq(c1) != 5: sys_exit(1)
+    print("test_complex passed: complex arithmetic verified")
+
+fn main():
+    test_complex()
+    print("✓ All tests passed for cl-complex!")

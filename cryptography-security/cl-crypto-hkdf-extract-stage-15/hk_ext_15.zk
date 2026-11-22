@@ -1,0 +1,6 @@
+// cl-crypto-hkdf-extract-stage-15: HKDF Extract Accumulator Stage 15
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn hkdf_extract_step_15(prk: int, ikm_word: int) -> int:
+    return (prk ^ ikm_word ^ 15) & 4294967295

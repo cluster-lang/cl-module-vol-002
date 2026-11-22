@@ -1,0 +1,11 @@
+// cl-crypto-scrypt-block-mix-stage-36: Test Suite
+import "../scr_bm_36.zk"
+
+fn test_run():
+    res := scrypt_mix_36(111111, 222222)
+    if res != 185901: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-scrypt-block-mix-stage-36!")

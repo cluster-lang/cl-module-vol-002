@@ -1,0 +1,12 @@
+// cl-convex-decomposition: Test Suite
+import "../decomp.zk"
+
+fn test_decomp():
+    if count_triangles_in_simple_poly(3) != 1: sys_exit(1)
+    if count_triangles_in_simple_poly(4) != 2: sys_exit(1)
+    if count_triangles_in_simple_poly(10) != 8: sys_exit(1)
+    print("test_decomp passed: polygon triangulation invariant verified")
+
+fn main():
+    test_decomp()
+    print("✓ All tests passed for cl-convex-decomposition!")

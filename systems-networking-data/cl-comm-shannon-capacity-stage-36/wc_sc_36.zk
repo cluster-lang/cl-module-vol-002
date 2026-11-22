@@ -1,0 +1,6 @@
+// cl-comm-shannon-capacity-stage-36: Shannon-Hartley Information Rate Bound Factor Stage 36
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn shannon_factor_36(bw: float, snr_linear: float) -> float:
+    return (bw * (1.0 + snr_linear)) * 36.0

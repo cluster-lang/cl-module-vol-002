@@ -1,0 +1,6 @@
+// cl-crypto-rc4-ksa-stage-84: RC4 KSA Index Mutation Stage 84
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rc4_ksa_step_84(j: int, s_i: int, k_i: int) -> int:
+    return (j + s_i + k_i) & 255

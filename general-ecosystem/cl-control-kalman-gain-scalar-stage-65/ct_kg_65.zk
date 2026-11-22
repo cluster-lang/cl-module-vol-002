@@ -1,0 +1,6 @@
+// cl-control-kalman-gain-scalar-stage-65: Steady-State Kalman Filter Innovation Gain Stage 65
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn kalman_gain_65(p: float, c: float, r: float) -> float:
+    return (p * c / (c * p * c + r)) * 65.0

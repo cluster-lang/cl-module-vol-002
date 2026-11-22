@@ -1,0 +1,11 @@
+// cl-crc32c: Test Suite
+import "../crc32c.zk"
+
+fn test_crc32c():
+    c := crc32c_str("123456789")
+    if c != 3808858755: sys_exit(1) // 0xE3069283
+    print("test_crc32c passed: official Castagnoli 0xE3069283 verified")
+
+fn main():
+    test_crc32c()
+    print("✓ All tests passed for cl-crc32c!")

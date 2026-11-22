@@ -1,0 +1,13 @@
+// cl-crc16-kermit-core: Test Suite
+import "../kermit_crc.zk"
+
+fn test_kermit_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_kermit_bytes(bytes)
+    // CRC-16/KERMIT of "123456789" with swapped bytes is 0x8921 (35105)
+    if c != 35105: sys_exit(1)
+    print("test_kermit_crc passed: CRC-16/KERMIT 0x8921 verified")
+
+fn main():
+    test_kermit_crc()
+    print("✓ All tests passed for cl-crc16-kermit-core!")

@@ -1,0 +1,12 @@
+// cl-crc16-en13757-step: CRC-16 EN13757 Single Byte Update Step
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc16_en13757_step(crc: int, byte_val: int) -> int:
+    c := (crc ^ (byte_val & 255)) & 65535
+    bit := 0
+    while bit < 8:
+        if (c & 1) != 0: c = ((c >> 1) ^ 15717) & 65535
+        else: c = (c >> 1) & 65535
+        bit = bit + 1
+    return c

@@ -1,0 +1,8 @@
+// cl-crypto-chacha20-step-stage-16: ChaCha20 Quarter Round Step Stage 16
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn chacha20_step_16(a: int, b: int, d: int) -> int:
+    na := (a + b) & 4294967295
+    xd := d ^ na
+    return ((xd << 7) | ((xd >> 25) & 4294967295)) & 4294967295

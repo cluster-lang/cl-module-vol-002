@@ -1,0 +1,6 @@
+// cl-crypto-ascon-round-const-18: Ascon Round Constant Stage 18
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn ascon_round_const_18(state_word: int) -> int:
+    return (state_word ^ 398) & 4294967295

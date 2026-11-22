@@ -1,0 +1,13 @@
+// cl-crc32-mpeg2-core: Test Suite
+import "../mpeg2_crc.zk"
+
+fn test_mpeg2_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc32_mpeg2_bytes(bytes)
+    // CRC-32/MPEG-2 of "123456789" is 0x0376E6E7 (58124007)
+    if c != 58124007: sys_exit(1)
+    print("test_mpeg2_crc passed: CRC-32/MPEG-2 58124007 verified")
+
+fn main():
+    test_mpeg2_crc()
+    print("✓ All tests passed for cl-crc32-mpeg2-core!")

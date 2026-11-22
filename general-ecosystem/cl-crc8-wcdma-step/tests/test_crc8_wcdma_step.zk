@@ -1,0 +1,11 @@
+// cl-crc8-wcdma-step: Test Suite
+import "../crc8_wcdma.zk"
+
+fn test_run():
+    res := crc8_wcdma_step(0, 1)
+    if res != 155: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc8-wcdma-step!")

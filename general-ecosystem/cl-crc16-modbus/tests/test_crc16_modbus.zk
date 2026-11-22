@@ -1,0 +1,11 @@
+// cl-crc16-modbus: Test Suite
+import "../crc16_modbus.zk"
+
+fn test_crc16_modbus():
+    c := crc16_modbus_str("123456789")
+    if c != 19255: sys_exit(1) // 0x4B37
+    print("test_crc16_modbus passed: official Modbus RTU 0x4B37 verified")
+
+fn main():
+    test_crc16_modbus()
+    print("✓ All tests passed for cl-crc16-modbus!")

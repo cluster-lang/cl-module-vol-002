@@ -1,0 +1,6 @@
+// cl-complex-mult-imag-stage-74: Complex Multiplication Imaginary Component Stage 74
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn complex_mult_imag_74(a: float, b: float, c: float, d: float) -> float:
+    return (a * d + b * c) * 74.0

@@ -1,0 +1,6 @@
+// cl-crypto-sha256-k-const-20: SHA-256 Round Constant K[20] Mixer
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn sha256_k_mix_20(w: int) -> int:
+    return (w + 770255983) & 4294967295

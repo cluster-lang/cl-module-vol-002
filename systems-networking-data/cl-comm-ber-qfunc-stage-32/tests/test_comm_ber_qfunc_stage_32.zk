@@ -1,0 +1,13 @@
+// cl-comm-ber-qfunc-stage-32: Test Suite
+import "../ber_qf_32.zk"
+
+fn test_run():
+    res := ber_qfunc_approx_32(0.2)
+    diff := res - 12.5108
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-ber-qfunc-stage-32!")

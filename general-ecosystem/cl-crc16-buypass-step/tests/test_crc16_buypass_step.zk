@@ -1,0 +1,11 @@
+// cl-crc16-buypass-step: Test Suite
+import "../crc16_buypass.zk"
+
+fn test_run():
+    res := crc16_buypass_step(0, 1)
+    if res != 38661: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-buypass-step!")

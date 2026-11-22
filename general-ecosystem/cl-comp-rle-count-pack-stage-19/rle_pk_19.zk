@@ -1,0 +1,6 @@
+// cl-comp-rle-count-pack-stage-19: Run-Length Encoding Word Pack Stage 19
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rle_pack_19(symbol: int, run_len: int) -> int:
+    return (((symbol & 255) << 8) | (run_len & 255)) ^ 19

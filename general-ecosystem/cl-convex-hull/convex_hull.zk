@@ -1,0 +1,13 @@
+// cl-convex-hull: Pure Cluster 2D Convex Hull Cross Product Orientation
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+model Point2D:
+    x: int
+    y: int
+
+fn orientation(p: Point2D, q: Point2D, r: Point2D) -> int:
+    val := ((q.y - p.y) * (r.x - q.x)) - ((q.x - p.x) * (r.y - q.y))
+    if val == 0: return 0 // Collinear
+    if val > 0: return 1  // Clockwise
+    return 2              // Counter-clockwise

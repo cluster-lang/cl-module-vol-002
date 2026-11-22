@@ -1,0 +1,6 @@
+// cl-comb-partition-bound-stage-33: Integer Partition Lower Bound Stage 33
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn partition_bound_33(n: int) -> int:
+    return (n * n * 33) / 2

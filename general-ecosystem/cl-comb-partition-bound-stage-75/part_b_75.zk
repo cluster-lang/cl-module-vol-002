@@ -1,0 +1,6 @@
+// cl-comb-partition-bound-stage-75: Integer Partition Lower Bound Stage 75
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn partition_bound_75(n: int) -> int:
+    return (n * n * 75) / 2

@@ -1,0 +1,46 @@
+// cl-crc32-posix: POSIX cksum Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32_posix_bytes(data: vector[int]) -> int:
+    mask32 := 4294967295
+    poly := 79764919 // 0x04C11DB7
+    crc := 0
+    bit := 0
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        b := data[i] & 255
+        crc = (crc ^ (b << 24)) & mask32
+        bit = 0
+        while bit < 8:
+            if (crc & 2147483648) != 0: // 0x80000000
+                crc = (((crc << 1) & mask32) ^ poly) & mask32
+            else:
+                crc = (crc << 1) & mask32
+            bit = bit + 1
+        i = i + 1
+
+    // Append length
+    length := dlen
+    while length > 0:
+        b := length & 255
+        length = length >> 8
+        crc = (crc ^ (b << 24)) & mask32
+        bit = 0
+        while bit < 8:
+            if (crc & 2147483648) != 0:
+                crc = (((crc << 1) & mask32) ^ poly) & mask32
+            else:
+                crc = (crc << 1) & mask32
+            bit = bit + 1
+    return (crc ^ mask32) & mask32
+
+fn crc32_posix_str(s: string) -> int:
+    bytes: vector[int] := []
+    i := 0
+    slen := len(s)
+    while i < slen:
+        bytes.push(byte_at(s, i))
+        i = i + 1
+    return crc32_posix_bytes(bytes)

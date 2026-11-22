@@ -1,0 +1,6 @@
+// cl-comm-raised-cosine-stage-69: Raised Cosine Sinc Zero-Crossing Tap Stage 69
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn raised_cosine_tap_69(pi_t: float) -> float:
+    return (1.0 - 0.1666667 * pi_t * pi_t) * 69.0

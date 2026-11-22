@@ -1,0 +1,11 @@
+// cl-crypto-keccak-theta-stage-48: Test Suite
+import "../kc_th_48.zk"
+
+fn test_run():
+    res := keccak_theta_48(123, 456, 789)
+    if res != 726: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-keccak-theta-stage-48!")

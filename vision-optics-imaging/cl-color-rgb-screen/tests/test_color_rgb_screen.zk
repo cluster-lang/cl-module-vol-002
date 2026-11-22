@@ -1,0 +1,11 @@
+// cl-color-rgb-screen: Test Suite
+import "../c_screen.zk"
+
+fn test_c_screen():
+    if color_blend_screen(0, 128) != 128: sys_exit(1)
+    if color_blend_screen(255, 128) != 255: sys_exit(1)
+    print("test_c_screen passed")
+
+fn main():
+    test_c_screen()
+    print("✓ All tests passed for cl-color-rgb-screen!")

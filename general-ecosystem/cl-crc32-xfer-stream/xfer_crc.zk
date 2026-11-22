@@ -1,0 +1,31 @@
+// cl-crc32-xfer-stream: CRC-32/XFER Streaming Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc32_xfer_init() -> int:
+    return 0
+
+fn crc32_xfer_update(crc_in: int, chunk: vector[int]) -> int:
+    poly := 175 // 0x000000AF
+    mask32 := 4294967295
+    msb := 2147483648
+    crc := crc_in & mask32
+    i := 0
+    clen := chunk.len()
+    bit := 0
+    while i < clen:
+        b := chunk[i] & 255
+        crc = crc ^ (b << 24)
+        bit = 0
+        while bit < 8:
+            if (crc & msb) != 0:
+                crc = (((crc << 1) & mask32) ^ poly) & mask32
+            else:
+                crc = (crc << 1) & mask32
+            bit = bit + 1
+        i = i + 1
+    return crc & mask32
+
+fn crc32_xfer_finalize(crc_in: int) -> int:
+    mask32 := 4294967295
+    return crc_in & mask32

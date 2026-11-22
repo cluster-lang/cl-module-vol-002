@@ -1,0 +1,10 @@
+// cl-crc16-cms-step Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-crc16-cms-step"
+version := "0.1.0"
+description := "CRC-16 CMS Single Byte Update Step"
+main := "crc16_cms.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

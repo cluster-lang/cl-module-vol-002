@@ -1,0 +1,11 @@
+// cl-crc32-step-poly-14: Test Suite
+import "../crc32_st_14.zk"
+
+fn test_run():
+    res := crc32_bit_step_14(1, 0)
+    if res != 3988398142: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc32-step-poly-14!")

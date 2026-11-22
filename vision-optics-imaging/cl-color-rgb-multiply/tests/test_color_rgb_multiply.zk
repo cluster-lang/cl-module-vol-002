@@ -1,0 +1,11 @@
+// cl-color-rgb-multiply: Test Suite
+import "../c_mul.zk"
+
+fn test_c_mul():
+    if color_blend_multiply(255, 128) != 128: sys_exit(1)
+    if color_blend_multiply(0, 255) != 0: sys_exit(1)
+    print("test_c_mul passed")
+
+fn main():
+    test_c_mul()
+    print("✓ All tests passed for cl-color-rgb-multiply!")

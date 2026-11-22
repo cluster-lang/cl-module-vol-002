@@ -1,0 +1,31 @@
+// cl-crc8-smbus: CRC-8 SMBus / I2C Packet Error Checking (PEC)
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc8_smbus_bytes(data: vector[int]) -> int:
+    mask8 := 255
+    poly := 7 // 0x07
+    crc := 0
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        b := data[i] & 255
+        crc = (crc ^ b) & mask8
+        bit := 0
+        while bit < 8:
+            if (crc & 128) != 0:
+                crc = (((crc << 1) & mask8) ^ poly) & mask8
+            else:
+                crc = (crc << 1) & mask8
+            bit = bit + 1
+        i = i + 1
+    return crc & mask8
+
+fn crc8_smbus_str(s: string) -> int:
+    bytes: vector[int] := []
+    i := 0
+    slen := len(s)
+    while i < slen:
+        bytes.push(byte_at(s, i))
+        i = i + 1
+    return crc8_smbus_bytes(bytes)

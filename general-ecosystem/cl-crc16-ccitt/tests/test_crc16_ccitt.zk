@@ -1,0 +1,11 @@
+// cl-crc16-ccitt: Test Suite
+import "../crc16_ccitt.zk"
+
+fn test_crc16_ccitt():
+    c := crc16_ccitt_str("123456789")
+    if c != 10673: sys_exit(1) // 0x29B1
+    print("test_crc16_ccitt passed: official 0x29B1 verified")
+
+fn main():
+    test_crc16_ccitt()
+    print("✓ All tests passed for cl-crc16-ccitt!")

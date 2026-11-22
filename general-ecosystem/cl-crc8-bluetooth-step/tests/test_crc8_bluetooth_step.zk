@@ -1,0 +1,11 @@
+// cl-crc8-bluetooth-step: Test Suite
+import "../crc8_bluetooth.zk"
+
+fn test_run():
+    res := crc8_bluetooth_step(0, 1)
+    if res != 167: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc8-bluetooth-step!")

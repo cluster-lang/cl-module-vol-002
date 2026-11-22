@@ -1,0 +1,9 @@
+// cl-color-vignette-factor: Radial Vignette Darkening Factor from Center Distance
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn vignette_factor(dist_from_center: float, radius: float, softness: float) -> float:
+    if dist_from_center <= radius: return 1.0
+    edge := radius + softness
+    if dist_from_center >= edge: return 0.0
+    return 1.0 - (dist_from_center - radius) / softness

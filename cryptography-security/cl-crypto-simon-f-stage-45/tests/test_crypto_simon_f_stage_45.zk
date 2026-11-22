@@ -1,0 +1,11 @@
+// cl-crypto-simon-f-stage-45: Test Suite
+import "../smn_f_45.zk"
+
+fn test_run():
+    res := simon_f_45(12345)
+    if res != 57593: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-simon-f-stage-45!")

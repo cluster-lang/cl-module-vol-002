@@ -1,0 +1,13 @@
+// cl-color-von-kries-diag-stage-69: Test Suite
+import "../vk_dg_69.zk"
+
+fn test_run():
+    res := von_kries_diag_69(1.0, 0.8)
+    diff := res - 86.2500
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-color-von-kries-diag-stage-69!")

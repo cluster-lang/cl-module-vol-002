@@ -1,0 +1,11 @@
+// cl-color-rgb-darken: Test Suite
+import "../c_dark.zk"
+
+fn test_c_dark():
+    if color_blend_darken(100, 200) != 100: sys_exit(1)
+    if color_blend_darken(250, 50) != 50: sys_exit(1)
+    print("test_c_dark passed")
+
+fn main():
+    test_c_dark()
+    print("✓ All tests passed for cl-color-rgb-darken!")

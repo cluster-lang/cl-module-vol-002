@@ -1,0 +1,11 @@
+// cl-crypto-keccak-rho-stage-66: Test Suite
+import "../kc_rh_66.zk"
+
+fn test_run():
+    res := keccak_rho_66(1048576)
+    if res != 8388674: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-keccak-rho-stage-66!")

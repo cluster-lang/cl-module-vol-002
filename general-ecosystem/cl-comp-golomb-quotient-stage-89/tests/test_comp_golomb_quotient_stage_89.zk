@@ -1,0 +1,11 @@
+// cl-comp-golomb-quotient-stage-89: Test Suite
+import "../gol_q_89.zk"
+
+fn test_run():
+    res := golomb_quotient_89(890, 10)
+    if res != 89: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-golomb-quotient-stage-89!")

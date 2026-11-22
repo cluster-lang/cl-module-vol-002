@@ -1,0 +1,13 @@
+// cl-crc16-maxim-core: Test Suite
+import "../maxim_crc.zk"
+
+fn test_maxim_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_maxim_bytes(bytes)
+    // CRC-16/MAXIM of "123456789" is 0x44C2 (17602)
+    if c != 17602: sys_exit(1)
+    print("test_maxim_crc passed: CRC-16/MAXIM 17602 verified")
+
+fn main():
+    test_maxim_crc()
+    print("✓ All tests passed for cl-crc16-maxim-core!")

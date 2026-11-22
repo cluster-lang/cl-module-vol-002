@@ -1,0 +1,6 @@
+// cl-crypto-keccak-pi-stage-46: Keccak Pi Lane Permutation Mapping Stage 46
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn keccak_pi_46(x: int, y: int) -> int:
+    return (2 * x + 3 * y + 46) % 5

@@ -1,0 +1,11 @@
+// cl-crc8-atm-step: Test Suite
+import "../crc8_atm.zk"
+
+fn test_run():
+    res := crc8_atm_step(0, 1)
+    if res != 7: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc8-atm-step!")

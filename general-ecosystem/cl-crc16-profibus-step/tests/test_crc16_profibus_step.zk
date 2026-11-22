@@ -1,0 +1,11 @@
+// cl-crc16-profibus-step: Test Suite
+import "../crc16_profibus.zk"
+
+fn test_run():
+    res := crc16_profibus_step(0, 1)
+    if res != 53971: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-profibus-step!")

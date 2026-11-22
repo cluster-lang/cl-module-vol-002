@@ -1,0 +1,11 @@
+// cl-crypto-sha256-ch: Test Suite
+import "../sha_ch.zk"
+
+fn test_run():
+    res := sha256_ch(15, 240, 85)
+    if res != 80: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-sha256-ch!")

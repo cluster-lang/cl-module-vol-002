@@ -1,0 +1,8 @@
+// cl-color-rgb-lerp: RGB Color Vector Interpolation
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_rgb_lerp(out: vector[float], c1: vector[float], c2: vector[float], t: float):
+    out[0] = c1[0] + t * (c2[0] - c1[0])
+    out[1] = c1[1] + t * (c2[1] - c1[1])
+    out[2] = c1[2] + t * (c2[2] - c1[2])

@@ -1,0 +1,13 @@
+// cl-crc16-t10-dif-core: Test Suite
+import "../t10_crc.zk"
+
+fn test_t10_crc():
+    bytes: vector[int] := [49, 50, 51, 52, 53, 54, 55, 56, 57]
+    c := crc16_t10_dif_bytes(bytes)
+    // CRC-16/T10-DIF of "123456789" is 0xD0DB (53467)
+    if c != 53467: sys_exit(1)
+    print("test_t10_crc passed: CRC-16/T10-DIF 0xD0DB verified")
+
+fn main():
+    test_t10_crc()
+    print("✓ All tests passed for cl-crc16-t10-dif-core!")

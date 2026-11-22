@@ -1,0 +1,10 @@
+// cl-control-pid-integral-clamping-stage-60 Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-control-pid-integral-clamping-stage-60"
+version := "0.1.0"
+description := "PID Controller Anti-Windup Integral Clamping Stage 60"
+main := "ct_pc_60.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

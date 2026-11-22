@@ -1,0 +1,6 @@
+// cl-crypto-poly1305-clamp-stage-6: Poly1305 Key Clamping Word Stage 6
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn poly1305_clamp_6(r: int) -> int:
+    return (r & 268435452) ^ 6

@@ -1,0 +1,8 @@
+// cl-color-rgb-invert: RGB Byte Color Inverter
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn color_invert_rgb(out: vector[int], r: int, g: int, b: int):
+    out[0] = 255 - (r & 255)
+    out[1] = 255 - (g & 255)
+    out[2] = 255 - (b & 255)

@@ -1,0 +1,13 @@
+// cl-control-lqr-riccati-step-stage-29: Test Suite
+import "../ct_rc_29.zk"
+
+fn test_run():
+    res := riccati_step_29(1.0, 2.0, 1.0, 1.0, 2.0)
+    diff := res - 87.0000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-control-lqr-riccati-step-stage-29!")

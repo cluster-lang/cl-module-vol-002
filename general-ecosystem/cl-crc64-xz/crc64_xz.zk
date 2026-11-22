@@ -1,0 +1,27 @@
+// cl-crc64-xz: CRC-64/XZ ECMA-182 Reflected Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn lshr64(x: int, n: int) -> int:
+    mask := (1 << (64 - n)) - 1
+    return (x >> n) & mask
+
+fn crc64_xz_bytes(data: vector[int]) -> int:
+    // Poly reflected: 0xC96C5795D7870F42 -> signed: -3932672073523589310
+    poly := -3932672073523589310
+    crc := -1 // 0xFFFFFFFFFFFFFFFF
+    i := 0
+    dlen := data.len()
+    bit := 0
+    while i < dlen:
+        b := data[i] & 255
+        crc = crc ^ b
+        bit = 0
+        while bit < 8:
+            if (crc & 1) != 0:
+                crc = lshr64(crc, 1) ^ poly
+            else:
+                crc = lshr64(crc, 1)
+            bit = bit + 1
+        i = i + 1
+    return crc ^ -1

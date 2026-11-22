@@ -1,0 +1,11 @@
+// cl-crc32-jamcrc-final: Test Suite
+import "../jam_fin.zk"
+
+fn test_jam_fin():
+    c := jamcrc_combine(873187033, 0)
+    if c != 873187033: sys_exit(1)
+    print("test_jam_fin passed: JamCRC combiner verified")
+
+fn main():
+    test_jam_fin()
+    print("✓ All tests passed for cl-crc32-jamcrc-final!")

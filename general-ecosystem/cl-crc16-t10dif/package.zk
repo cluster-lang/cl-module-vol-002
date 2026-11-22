@@ -1,0 +1,10 @@
+// cl-crc16-t10dif Package Manifest
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+name := "cl-crc16-t10dif"
+version := "1.0.0"
+description := "SCSI T10-DIF CRC-16 Checksum Engine"
+main := "t10dif.zk"
+license := "CCFL-2.0"
+author := "zk-mohammad <ZaidKhan-alamgir@proton.me>"

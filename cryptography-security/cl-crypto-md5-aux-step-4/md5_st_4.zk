@@ -1,0 +1,6 @@
+// cl-crypto-md5-aux-step-4: MD5 I Auxiliary Step 4
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn md5_step_4(b: int, c: int, d: int) -> int:
+    return c ^ (b | (~d))

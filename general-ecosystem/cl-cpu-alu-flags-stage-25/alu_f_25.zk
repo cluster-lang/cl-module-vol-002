@@ -1,0 +1,10 @@
+// cl-cpu-alu-flags-stage-25: 8-bit CPU ALU Zero and Sign Flag Stage 25
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn alu_flags_8bit_25(res: int) -> int:
+    u := res & 255
+    zf := 0
+    if u == 0: zf = 1
+    sf := (u >> 7) & 1
+    return (zf << 1) | sf

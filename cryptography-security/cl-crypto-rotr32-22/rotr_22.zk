@@ -1,0 +1,7 @@
+// cl-crypto-rotr32-22: 32-bit Bitwise Rotate Right by 22
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn rotr32_22(x: int) -> int:
+    u := x & 4294967295
+    return ((u >> 22) | ((u << 10) & 4294967295)) & 4294967295

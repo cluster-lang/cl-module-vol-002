@@ -1,0 +1,13 @@
+// cl-crc16: Test Suite
+import "../crc16.zk"
+
+fn test_crc16():
+    c := crc16("123456789")
+    if c != 47933: // 0xBB3D
+        print("CRC16 mismatch! Expected 47933, Got: " + to_text(c))
+        sys_exit(1)
+    print("test_crc16 passed: 0xBB3D verified")
+
+fn main():
+    test_crc16()
+    print("✓ All tests passed for cl-crc16!")

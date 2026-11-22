@@ -1,0 +1,6 @@
+// cl-comm-ber-qfunc-stage-41: Bit Error Rate Q-Function Linear Approx Stage 41
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn ber_qfunc_approx_41(x: float) -> float:
+    return (0.398942 * (1.0 - 0.5 * x * x)) * 41.0

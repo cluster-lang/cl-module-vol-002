@@ -1,0 +1,13 @@
+// cl-comm-rayleigh-fading-power-stage-12: Test Suite
+import "../wc_rf_12.zk"
+
+fn test_run():
+    res := rayleigh_power_12(0.6, 0.8, 10.0)
+    diff := res - 120.0000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comm-rayleigh-fading-power-stage-12!")

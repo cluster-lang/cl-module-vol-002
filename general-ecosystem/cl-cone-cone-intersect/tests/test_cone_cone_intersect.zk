@@ -1,0 +1,11 @@
+// cl-cone-cone-intersect: Test Suite
+import "../cone_cone.zk"
+
+fn test_cone_cone():
+    dsq := cone_apex_distance_sq(0.0, 0.0, 0.0, 3.0, 4.0, 0.0)
+    if dsq != 25.0: sys_exit(1)
+    print("test_cone_cone passed: cone apex separation verified")
+
+fn main():
+    test_cone_cone()
+    print("✓ All tests passed for cl-cone-cone-intersect!")

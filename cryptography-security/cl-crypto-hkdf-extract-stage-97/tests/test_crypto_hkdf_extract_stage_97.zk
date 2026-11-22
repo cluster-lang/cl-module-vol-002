@@ -1,0 +1,11 @@
+// cl-crypto-hkdf-extract-stage-97: Test Suite
+import "../hk_ext_97.zk"
+
+fn test_run():
+    res := hkdf_extract_step_97(1234567, 7654321)
+    if res != 6692183: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-hkdf-extract-stage-97!")

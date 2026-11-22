@@ -1,0 +1,11 @@
+// cl-crc16-dect-x-step: Test Suite
+import "../crc16_dect_x.zk"
+
+fn test_run():
+    res := crc16_dect_x_step(0, 1)
+    if res != 2028: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc16-dect-x-step!")

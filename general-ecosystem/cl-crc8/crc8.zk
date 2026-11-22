@@ -1,0 +1,28 @@
+// cl-crc8: Pure Cluster CRC-8 Checksum Engine
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn crc8_bytes(data: vector[int]) -> int:
+    crc := 0
+    i := 0
+    dlen := data.len()
+    while i < dlen:
+        crc = crc ^ (data[i] & 255)
+        b := 0
+        while b < 8:
+            if (crc & 128) != 0:
+                crc = ((crc << 1) ^ 7) & 255
+            else:
+                crc = (crc << 1) & 255
+            b = b + 1
+        i = i + 1
+    return crc & 255
+
+fn crc8(s: string) -> int:
+    bytes: vector[int] := []
+    i := 0
+    slen := len(s)
+    while i < slen:
+        bytes.push(byte_at(s, i))
+        i = i + 1
+    return crc8_bytes(bytes)

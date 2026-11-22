@@ -1,0 +1,11 @@
+// cl-comp-golomb-quotient-stage-18: Test Suite
+import "../gol_q_18.zk"
+
+fn test_run():
+    res := golomb_quotient_18(180, 10)
+    if res != 18: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-golomb-quotient-stage-18!")

@@ -1,0 +1,11 @@
+// cl-crypto-sha256-cap-sigma1: Test Suite
+import "../sha_cs1.zk"
+
+fn test_run():
+    res := sha256_cap_sigma1(305419896)
+    if res != 895593434: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-sha256-cap-sigma1!")

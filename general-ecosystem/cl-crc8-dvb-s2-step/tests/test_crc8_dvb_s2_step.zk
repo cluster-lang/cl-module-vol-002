@@ -1,0 +1,11 @@
+// cl-crc8-dvb-s2-step: Test Suite
+import "../crc8_dvb_s2.zk"
+
+fn test_run():
+    res := crc8_dvb_s2_step(0, 1)
+    if res != 213: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crc8-dvb-s2-step!")

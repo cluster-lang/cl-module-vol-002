@@ -1,0 +1,6 @@
+// cl-control-output-cx-stage-2: Linear State-Space Sensor Output Projection Stage 2
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+fn state_cx_2(c: float, x: float, d: float, u: float) -> float:
+    return (c * x + d * u) * 2.0

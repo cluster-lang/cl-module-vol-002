@@ -1,0 +1,23 @@
+// cl-complex-polar: Polar Coordinate Complex Arithmetic
+// Contributor: zk-mohammad <ZaidKhan-alamgir@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+
+// Polar form: (r, theta) where theta is in milliradians, r scaled by 1000
+fn polar_mul(r1: int, th1: int, r2: int, th2: int) -> vector[int]:
+    res: vector[int] := []
+    new_r := (r1 * r2) / 1000
+    new_th := (th1 + th2) % 6283 // 2*pi in milliradians
+    res.push(new_r); res.push(new_th)
+    return res
+
+fn polar_pow(r: int, th: int, n: int) -> vector[int]:
+    cur_r := 1000
+    cur_th := 0
+    i := 0
+    while i < n:
+        m := polar_mul(cur_r, cur_th, r, th)
+        cur_r = m[0]
+        cur_th = m[1]
+        i = i + 1
+    res: vector[int] := [cur_r, cur_th]
+    return res

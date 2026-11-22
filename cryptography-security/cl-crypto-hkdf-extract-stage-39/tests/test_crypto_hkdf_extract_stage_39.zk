@@ -1,0 +1,11 @@
+// cl-crypto-hkdf-extract-stage-39: Test Suite
+import "../hk_ext_39.zk"
+
+fn test_run():
+    res := hkdf_extract_step_39(1234567, 7654321)
+    if res != 6692113: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-crypto-hkdf-extract-stage-39!")

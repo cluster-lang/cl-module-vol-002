@@ -1,0 +1,13 @@
+// cl-color-rgb-blend-alpha: Test Suite
+import "../c_alpha.zk"
+
+fn test_c_alpha():
+    res := color_blend_alpha(1.0, 0.0, 0.5)
+    diff := res - 0.5
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.0001: sys_exit(1)
+    print("test_c_alpha passed")
+
+fn main():
+    test_c_alpha()
+    print("✓ All tests passed for cl-color-rgb-blend-alpha!")

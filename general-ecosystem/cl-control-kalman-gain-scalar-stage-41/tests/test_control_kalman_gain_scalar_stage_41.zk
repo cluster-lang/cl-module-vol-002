@@ -1,0 +1,13 @@
+// cl-control-kalman-gain-scalar-stage-41: Test Suite
+import "../ct_kg_41.zk"
+
+fn test_run():
+    res := kalman_gain_41(2.0, 1.0, 2.0)
+    diff := res - 20.5000
+    if diff < 0.0: diff = 0.0 - diff
+    if diff > 0.005: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-control-kalman-gain-scalar-stage-41!")

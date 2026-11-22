@@ -1,0 +1,11 @@
+// cl-comp-delta-step-stage-28: Test Suite
+import "../dlt_st_28.zk"
+
+fn test_run():
+    res := delta_step_28(128, 100)
+    if res != 28: sys_exit(1)
+    print("test passed")
+
+fn main():
+    test_run()
+    print("✓ All tests passed for cl-comp-delta-step-stage-28!")
